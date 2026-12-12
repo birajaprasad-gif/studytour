@@ -681,65 +681,105 @@ main,header,footer{position:relative;z-index:1}
   </div>
 </section>
 
-<!-- RULES -->
-<section class="section">
-  <h2 class="section-title">📋 Rules & Guidelines</h2>
-  <p class="section-desc">Every participant is requested to follow these instructions.</p>
+/* RULES & GUIDELINES - MOBILE WIDTH FIX */
+.rules-list {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 13px;
+  width: 100%;
+}
 
-  <div class="rules-list">
+.rules-list .rule {
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: nowrap !important;
+  align-items: flex-start !important;
+  justify-content: flex-start !important;
 
-    <div class="rule">
-      <span class="rule-icon">01</span>
-      <span>All students must report at the designated departure point before 9:00 PM on 18 December 2026.</span>
-    </div>
+  width: 100% !important;
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  min-width: 0 !important;
 
-    <div class="rule">
-      <span class="rule-icon">02</span>
-      <span>Carry your college identity card and any necessary personal identification.</span>
-    </div>
+  padding: 16px !important;
+  margin: 0 !important;
+  gap: 13px !important;
 
-    <div class="rule">
-      <span class="rule-icon">03</span>
-      <span>Follow the instructions of the teachers and tour coordinators at all times.</span>
-    </div>
+  box-sizing: border-box !important;
+  background: linear-gradient(135deg, #1b2b40, #111c2c);
+  border: 1px solid rgba(230,189,112,.30);
+  border-radius: 15px;
 
-    <div class="rule">
-      <span class="rule-icon">04</span>
-      <span>Maintain discipline and cooperate with fellow students throughout the journey.</span>
-    </div>
+  overflow: visible !important;
+  white-space: normal !important;
+  font-size: 14px;
+  line-height: 1.75;
+}
 
-    <div class="rule">
-      <span class="rule-icon">05</span>
-      <span>Do not leave the group or travel independently without permission.</span>
-    </div>
+.rules-list .rule .rule-icon {
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
 
-    <div class="rule">
-      <span class="rule-icon">06</span>
-      <span>Keep the bus and all visiting places clean. Do not litter.</span>
-    </div>
+  flex: 0 0 34px !important;
+  width: 34px !important;
+  min-width: 34px !important;
+  height: 34px !important;
 
-    <div class="rule">
-      <span class="rule-icon">07</span>
-      <span>Take care of your personal belongings, money and electronic devices.</span>
-    </div>
+  border-radius: 50%;
+  background: linear-gradient(145deg,#f5d99d,#c39449);
+  color: #17120a;
 
-    <div class="rule">
-      <span class="rule-icon">08</span>
-      <span>Respect local customs, religious places and public property.</span>
-    </div>
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1;
+}
 
-    <div class="rule">
-      <span class="rule-icon">09</span>
-      <span>Inform a teacher or coordinator immediately if you face any problem or emergency.</span>
-    </div>
+.rules-list .rule > span:last-child {
+  display: block !important;
 
-    <div class="rule">
-      <span class="rule-icon">10</span>
-      <span>Be punctual at every destination and return to the bus at the instructed time.</span>
-    </div>
+  flex: 1 1 0% !important;
+  width: 0 !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
 
-  </div>
-</section>
+  height: auto !important;
+  margin: 0 !important;
+  padding: 0 !important;
+
+  color: #edf1f8;
+  font-size: 14px;
+  line-height: 1.75;
+
+  white-space: normal !important;
+  overflow-wrap: break-word !important;
+  word-break: normal !important;
+  writing-mode: horizontal-tb !important;
+}
+
+@media(max-width:600px) {
+  .rules-list {
+    gap: 11px;
+  }
+
+  .rules-list .rule {
+    padding: 14px !important;
+    gap: 11px !important;
+  }
+
+  .rules-list .rule .rule-icon {
+    flex-basis: 31px !important;
+    width: 31px !important;
+    min-width: 31px !important;
+    height: 31px !important;
+  }
+
+  .rules-list .rule > span:last-child {
+    font-size: 13px;
+    line-height: 1.75;
+  }
+}
 
 <!-- SEAT AVAILABILITY -->
 <section class="section">
