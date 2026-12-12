@@ -9,64 +9,74 @@
 
 <style>
 :root{
-  --bg:#080b10;
-  --panel:#111720;
-  --gold:#d8b56d;
-  --gold2:#f4d99c;
-  --text:#f1f3f6;
-  --muted:#9ba4b0;
-  --red:#ff5964;
+  --bg:#070a12;
+  --panel:#141b2a;
+  --gold:#e6bd70;
+  --gold2:#ffe5aa;
+  --text:#f8f7f2;
+  --muted:#b7c0d0;
+  --red:#ff6474;
   --green:#8ff0b0;
-  --border:rgba(216,181,109,.23);
+  --border:rgba(230,189,112,.30);
 }
-
 *{box-sizing:border-box;margin:0;padding:0}
 html{width:100%;scroll-behavior:smooth}
 body{
   width:100%;
   min-width:0;
   overflow-x:hidden;
-  background:var(--bg);
+  background:
+    radial-gradient(ellipse at 12% 8%,rgba(53,75,126,.30),transparent 36%),
+    radial-gradient(ellipse at 88% 30%,rgba(142,101,40,.15),transparent 34%),
+    radial-gradient(ellipse at 50% 75%,rgba(35,64,105,.17),transparent 40%),
+    linear-gradient(145deg,#080c17,#101725 48%,#080b13);
+  background-attachment:fixed;
   color:var(--text);
   font-family:Arial,Helvetica,sans-serif;
-  line-height:1.6;
+  line-height:1.7;
 }
 img{max-width:100%;display:block}
 button,input{font:inherit}
-
-.container{
-  width:min(100% - 28px,1050px);
-  margin-inline:auto;
-}
+.container{width:min(100% - 28px,1050px);margin-inline:auto}
 
 header{
   padding:34px 0 25px;
   text-align:center;
   border-bottom:1px solid var(--border);
-  background:linear-gradient(180deg,#171c25,#080b10);
+  background:
+    radial-gradient(ellipse at center top,rgba(230,189,112,.16),transparent 65%),
+    linear-gradient(180deg,rgba(29,39,59,.96),rgba(8,12,22,.94));
+  box-shadow:0 15px 50px rgba(0,0,0,.22);
 }
-
 .eyebrow{
-  color:var(--gold);
+  color:#f2cb81;
   letter-spacing:3px;
   font-size:12px;
   text-transform:uppercase;
+  font-weight:bold;
 }
-
 h1{
-  color:var(--gold2);
+  background:linear-gradient(110deg,#fff0c9,#e5b85f,#fff0c9);
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+  text-shadow:0 5px 35px rgba(230,189,112,.14);
   font-size:clamp(28px,6vw,49px);
   line-height:1.15;
   margin:13px 0;
-  letter-spacing:1px;
+  letter-spacing:1.5px;
 }
-
-.subtitle{color:var(--muted);font-size:14px}
-.college{margin-top:9px;font-size:13px;color:#d4d9df}
-
+.subtitle{color:#d4dbea;font-size:14px}
+.college{margin-top:9px;font-size:13px;color:#e2e7f0}
 .section{padding:28px 0}
-.section-title{font-size:23px;color:var(--gold2);margin-bottom:7px}
-.section-desc{color:var(--muted);font-size:13px;margin-bottom:19px}
+.section-title{
+  font-size:23px;
+  color:#ffe2a0;
+  margin-bottom:7px;
+  letter-spacing:.3px;
+  text-shadow:0 2px 18px rgba(230,189,112,.16);
+}
+.section-desc{color:#b9c5d8;font-size:13px;margin-bottom:19px}
 
 /* MUSIC */
 .music-section{
@@ -74,7 +84,8 @@ h1{
   padding:19px;
   border:1px solid var(--border);
   border-radius:18px;
-  background:linear-gradient(135deg,#171d27,#0e131b);
+  background:linear-gradient(125deg,rgba(36,47,68,.96),rgba(17,25,40,.96));
+  box-shadow:0 12px 35px rgba(0,0,0,.24),inset 0 1px rgba(255,255,255,.05);
   display:flex;
   align-items:center;
   justify-content:space-between;
@@ -85,11 +96,13 @@ h1{
 .music-icon{
   width:46px;height:46px;border-radius:50%;
   display:grid;place-items:center;
-  background:#2a2418;color:var(--gold2);
+  background:linear-gradient(145deg,#584324,#2c2418);
+  color:#ffe5aa;
   font-size:22px;
+  box-shadow:0 0 20px rgba(230,189,112,.15);
 }
-.music-info h3{font-size:16px;color:var(--gold2)}
-.music-info p{font-size:12px;color:var(--muted)}
+.music-info h3{font-size:16px;color:#ffe2a0}
+.music-info p{font-size:12px;color:#c0cada}
 audio{width:min(100%,310px);height:40px}
 
 /* GALLERY */
@@ -102,7 +115,8 @@ audio{width:min(100%,310px);height:40px}
   overflow:hidden;
   border-radius:15px;
   border:1px solid var(--border);
-  background:var(--panel);
+  background:linear-gradient(145deg,#1a2435,#101725);
+  box-shadow:0 8px 25px rgba(0,0,0,.24);
 }
 .photo img{
   width:100%;
@@ -111,7 +125,7 @@ audio{width:min(100%,310px);height:40px}
   transition:transform .35s;
 }
 .photo:hover img{transform:scale(1.035)}
-.photo p{padding:10px 12px;font-size:13px;color:var(--gold2)}
+.photo p{padding:10px 12px;font-size:13px;color:#ffe2a0;font-weight:bold}
 
 /* DETAILS */
 .info-grid{
@@ -121,19 +135,20 @@ audio{width:min(100%,310px);height:40px}
 }
 .info-card{
   padding:18px;
-  background:var(--panel);
+  background:linear-gradient(145deg,rgba(31,44,65,.96),rgba(16,24,39,.96));
   border:1px solid var(--border);
   border-radius:15px;
   min-width:0;
+  box-shadow:0 8px 25px rgba(0,0,0,.19),inset 0 1px rgba(255,255,255,.04);
 }
 .info-card small{
-  color:var(--muted);
+  color:#c5cddd;
   font-size:11px;
   text-transform:uppercase;
-  letter-spacing:1px;
+  letter-spacing:1.2px;
 }
 .info-card h3{
-  color:var(--gold2);
+  color:#ffe3a5;
   font-size:18px;
   margin-top:5px;
   overflow-wrap:anywhere;
@@ -147,23 +162,32 @@ audio{width:min(100%,310px);height:40px}
 }
 .place{
   padding:14px;
-  background:#121923;
+  background:linear-gradient(120deg,#202e45,#141e30);
   border:1px solid var(--border);
   border-radius:12px;
-  color:#e8d3a8;
+  color:#ffe2a0;
   font-size:14px;
+  box-shadow:0 5px 18px rgba(0,0,0,.18);
 }
 
 /* COUNTDOWN */
 .countdown-card{
   padding:22px;
-  border:1px solid var(--border);
+  border:1px solid rgba(230,189,112,.40);
   border-radius:18px;
-  background:linear-gradient(145deg,#171e29,#0e131b);
+  background:
+    radial-gradient(ellipse at top,rgba(230,189,112,.13),transparent 70%),
+    linear-gradient(145deg,#1d2940,#101827);
   text-align:center;
+  box-shadow:0 15px 40px rgba(0,0,0,.28);
 }
-.countdown-card h3{color:var(--gold2);font-size:20px;margin-bottom:5px}
-.countdown-card p{font-size:12px;color:var(--muted)}
+.countdown-card h3{
+  color:#ffe5aa;
+  font-size:20px;
+  margin-bottom:5px;
+  text-shadow:0 0 15px rgba(230,189,112,.15);
+}
+.countdown-card p{font-size:12px;color:#c5cfdf}
 .countdown{
   display:grid;
   grid-template-columns:repeat(4,minmax(0,1fr));
@@ -173,19 +197,21 @@ audio{width:min(100%,310px);height:40px}
 .time-box{
   padding:15px 5px;
   border-radius:12px;
-  background:#080d14;
-  border:1px solid var(--border);
+  background:linear-gradient(145deg,#101827,#080e19);
+  border:1px solid rgba(230,189,112,.28);
   min-width:0;
+  box-shadow:inset 0 1px rgba(255,255,255,.04);
 }
 .time-box strong{
   display:block;
   font-size:clamp(22px,5vw,35px);
-  color:var(--gold2);
+  color:#ffe5aa;
   line-height:1.3;
+  text-shadow:0 0 16px rgba(230,189,112,.2);
 }
 .time-box span{
   font-size:10px;
-  color:var(--muted);
+  color:#c5cfdf;
   letter-spacing:1px;
   text-transform:uppercase;
 }
@@ -194,33 +220,33 @@ audio{width:min(100%,310px);height:40px}
 .announcement-list{display:grid;gap:12px}
 .announcement{
   padding:16px;
-  border:1px solid var(--border);
-  border-left:3px solid var(--gold);
+  border:1px solid rgba(230,189,112,.25);
+  border-left:3px solid #e6bd70;
   border-radius:12px;
-  background:var(--panel);
+  background:linear-gradient(110deg,rgba(30,43,63,.96),rgba(17,26,42,.96));
   min-width:0;
+  box-shadow:0 6px 20px rgba(0,0,0,.17);
 }
-.announcement h3{font-size:15px;color:var(--gold2);margin-bottom:5px}
+.announcement h3{font-size:15px;color:#ffe2a0;margin-bottom:5px}
 .announcement p{
   font-size:13px;
-  color:#d4d9df;
+  color:#edf1f8;
   overflow-wrap:anywhere;
 }
 .announcement small{
   display:block;
-  color:var(--muted);
+  color:#c0cada;
   font-size:11px;
   margin-top:8px;
 }
 
-/* RULES AND GUIDELINES */
+/* RULES */
 .rules-list{
   display:flex;
   flex-direction:column;
   gap:12px;
   width:100%;
 }
-
 .rule{
   display:flex;
   align-items:flex-start;
@@ -228,22 +254,21 @@ audio{width:min(100%,310px);height:40px}
   width:100%;
   min-width:0;
   padding:15px;
-  background:var(--panel);
-  border:1px solid var(--border);
+  background:linear-gradient(110deg,rgba(30,43,63,.96),rgba(17,26,42,.96));
+  border:1px solid rgba(230,189,112,.24);
   border-radius:12px;
   font-size:14px;
-  color:#dce1e8;
+  color:#f0f3f9;
   white-space:normal;
   overflow:visible;
+  box-shadow:0 5px 18px rgba(0,0,0,.16);
 }
-
 .rule-icon{
-  color:var(--gold2);
+  color:#ffe2a0;
   font-size:18px;
   flex:0 0 20px;
   line-height:1.5;
 }
-
 .rule span:last-child{
   flex:1;
   min-width:0;
@@ -256,12 +281,13 @@ audio{width:min(100%,310px);height:40px}
 /* SEATS */
 .seat-card{
   padding:20px;
-  background:var(--panel);
+  background:linear-gradient(145deg,#1e2b41,#111b2c);
   border:1px solid var(--border);
   border-radius:17px;
+  box-shadow:0 10px 28px rgba(0,0,0,.2);
 }
 .progress-wrap{
-  background:#202733;
+  background:#29364b;
   height:10px;
   border-radius:20px;
   overflow:hidden;
@@ -270,8 +296,9 @@ audio{width:min(100%,310px);height:40px}
 .progress{
   width:0;
   height:100%;
-  background:linear-gradient(90deg,#a77b35,#f4d99c);
+  background:linear-gradient(90deg,#b6873d,#ffe5aa);
   transition:width .3s;
+  box-shadow:0 0 12px rgba(244,217,156,.35);
 }
 .seat-numbers{
   display:flex;
@@ -279,9 +306,9 @@ audio{width:min(100%,310px);height:40px}
   flex-wrap:wrap;
   gap:8px;
   font-size:13px;
-  color:var(--muted);
+  color:#d0d8e6;
 }
-.seat-numbers strong{color:var(--gold2)}
+.seat-numbers strong{color:#ffe2a0}
 
 /* STUDENT TABLE */
 .booking-table-wrap{
@@ -289,15 +316,19 @@ audio{width:min(100%,310px);height:40px}
   overflow-x:auto;
   border:1px solid var(--border);
   border-radius:14px;
+  box-shadow:0 8px 25px rgba(0,0,0,.2);
 }
 table{width:100%;border-collapse:collapse;min-width:290px}
 th,td{
   text-align:left;
   padding:13px 12px;
-  border-bottom:1px solid #28313d;
+  border-bottom:1px solid #344157;
   font-size:13px;
 }
-th{color:var(--gold2);background:#171e29}
+th{
+  color:#ffe5aa;
+  background:linear-gradient(100deg,#273650,#19263b);
+}
 td.student-serial,td.student-name{color:var(--red);font-weight:600}
 td.status{color:var(--green);font-weight:bold}
 tr:last-child td{border-bottom:0}
@@ -305,36 +336,38 @@ tr:last-child td{border-bottom:0}
 /* ADMIN */
 .admin{
   padding:20px;
-  background:#111720;
+  background:linear-gradient(145deg,#1e2b41,#111b2c);
   border:1px solid var(--border);
   border-radius:16px;
+  box-shadow:0 8px 25px rgba(0,0,0,.2);
 }
-.admin h3{color:var(--gold2);margin-bottom:12px}
+.admin h3{color:#ffe2a0;margin-bottom:12px}
 .field{
   width:100%;
   padding:12px 13px;
-  background:#080d14;
-  border:1px solid #394453;
-  color:white;
+  background:#0b1220;
+  border:1px solid #53617a;
+  color:#fff;
   border-radius:9px;
   outline:none;
   margin-bottom:10px;
 }
-.field:focus{border-color:var(--gold)}
+.field::placeholder{color:#9caac0}
+.field:focus{border-color:#e6bd70;box-shadow:0 0 0 3px rgba(230,189,112,.12)}
 .btn{
   border:0;
   border-radius:9px;
   padding:11px 16px;
-  background:var(--gold);
-  color:#15110a;
+  background:linear-gradient(120deg,#e6bd70,#ffe5aa);
+  color:#17120a;
   font-weight:bold;
   cursor:pointer;
 }
-.btn.secondary{background:#283443;color:#fff}
-.btn.danger{background:#792d36;color:white}
+.btn.secondary{background:#35445c;color:#fff}
+.btn.danger{background:#a43d4b;color:white}
 .admin-actions{display:flex;gap:9px;flex-wrap:wrap}
 .remove-btn{
-  background:#702d36;
+  background:#963c48;
   color:white;
   border:0;
   padding:6px 9px;
@@ -343,7 +376,7 @@ tr:last-child td{border-bottom:0}
   font-size:12px;
 }
 .hidden{display:none!important}
-.note{font-size:12px;color:var(--muted);margin-top:10px}
+.note{font-size:12px;color:#c0cada;margin-top:10px}
 
 /* INSTAGRAM */
 .instagram-link{
@@ -354,12 +387,13 @@ tr:last-child td{border-bottom:0}
   padding:10px 17px;
   border:1px solid var(--border);
   border-radius:30px;
-  color:var(--gold2);
+  color:#ffe5aa;
   text-decoration:none;
   font-weight:bold;
   transition:background .2s;
+  background:rgba(230,189,112,.07);
 }
-.instagram-link:hover{background:#252019}
+.instagram-link:hover{background:rgba(230,189,112,.17)}
 
 /* FOOTER */
 footer{
@@ -367,18 +401,19 @@ footer{
   padding:25px 15px;
   text-align:center;
   border-top:1px solid var(--border);
-  color:var(--muted);
+  background:linear-gradient(180deg,rgba(17,25,40,.5),rgba(8,12,21,.98));
+  color:#c0cada;
   font-size:12px;
 }
-footer strong{color:var(--gold2)}
-footer a{color:var(--gold2);text-decoration:none}
+footer strong{color:#ffe2a0}
+footer a{color:#ffe2a0;text-decoration:none}
 
 /* SPARKLES */
 .sparkle{
   position:fixed;
   z-index:0;
   pointer-events:none;
-  color:rgba(244,217,156,.55);
+  color:rgba(255,225,160,.7);
   animation:twinkle 4s infinite ease-in-out;
 }
 @keyframes twinkle{
@@ -387,7 +422,7 @@ footer a{color:var(--gold2);text-decoration:none}
 }
 main,header,footer{position:relative;z-index:1}
 
-/* MOBILE RESPONSIVE */
+/* MOBILE */
 @media(max-width:520px){
   .container{width:calc(100% - 28px)}
   header{padding:27px 0 21px}
@@ -448,13 +483,27 @@ main,header,footer{position:relative;z-index:1}
 <section class="section">
   <div class="countdown-card">
     <h3>Our Journey Begins Soon!</h3>
-    <p>Countdown to Sambalpur Study Tour · 19 December 2026</p>
+    <p>Countdown to Departure · 18 December 2026 · 9:00 PM</p>
+
     <div class="countdown">
-      <div class="time-box"><strong id="days">00</strong><span>Days</span></div>
-      <div class="time-box"><strong id="hours">00</strong><span>Hours</span></div>
-      <div class="time-box"><strong id="minutes">00</strong><span>Minutes</span></div>
-      <div class="time-box"><strong id="seconds">00</strong><span>Seconds</span></div>
+      <div class="time-box">
+        <strong id="days">00</strong>
+        <span>Days</span>
+      </div>
+      <div class="time-box">
+        <strong id="hours">00</strong>
+        <span>Hours</span>
+      </div>
+      <div class="time-box">
+        <strong id="minutes">00</strong>
+        <span>Minutes</span>
+      </div>
+      <div class="time-box">
+        <strong id="seconds">00</strong>
+        <span>Seconds</span>
+      </div>
     </div>
+
     <p id="countdownMessage" style="margin-top:15px">
       Counting down to our unforgettable journey!
     </p>
@@ -677,11 +726,13 @@ main,header,footer{position:relative;z-index:1}
       <h3>Manage Student Bookings</h3>
       <input class="field" id="studentName"
         type="text" placeholder="Enter student full name">
+
       <div class="admin-actions">
         <button class="btn" onclick="addStudent()">Add Booking</button>
         <button class="btn secondary" onclick="exportBookings()">Export JSON</button>
         <button class="btn danger" onclick="logout()">Logout</button>
       </div>
+
       <p class="note">Student serial numbers and seat availability update automatically.</p>
     </div>
   </div>
@@ -713,7 +764,7 @@ main,header,footer{position:relative;z-index:1}
 <script>
 const TOTAL_STUDENT_SEATS = 33;
 
-/* Change this to your own password before publishing.
+/* Set your own admin password before publishing.
    This client-side password is not secure for a public website. */
 const ADMIN_PASSWORD = "CHANGE_THIS_PASSWORD";
 
@@ -860,6 +911,7 @@ function exportBookings() {
   const data = {
     tour: "Sambalpur Study Tour 2026",
     date: "19 December 2026",
+    departure: "18 December 2026, 9:00 PM",
     students: students,
     booked: students.length,
     available: TOTAL_STUDENT_SEATS - students.length
@@ -880,12 +932,12 @@ function exportBookings() {
 
 renderStudents();
 
-/* LIVE COUNTDOWN — 19 December 2026, midnight IST */
-const tourDate = new Date("2026-12-19T00:00:00+05:30").getTime();
+/* LIVE COUNTDOWN TO 18 DECEMBER 2026, 9:00 PM IST */
+const departureDate = new Date("2026-12-18T21:00:00+05:30").getTime();
 
 function updateCountdown() {
   const now = Date.now();
-  const distance = tourDate - now;
+  const distance = departureDate - now;
 
   if (distance <= 0) {
     ["days", "hours", "minutes", "seconds"].forEach(id => {
@@ -893,7 +945,7 @@ function updateCountdown() {
     });
 
     document.getElementById("countdownMessage").textContent =
-      "Our Sambalpur Study Tour day is here! Have a wonderful journey!";
+      "Our Sambalpur journey has officially begun! Have a wonderful trip!";
     return;
   }
 
