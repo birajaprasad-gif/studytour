@@ -4,23 +4,22 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Sambalpur Study Tour 2026 | Zoology</title>
+<title>Sambalpur Study Tour 2026 | Zoology Department</title>
 
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 
 :root{
  --gold:#e5c27a;
- --gold2:#b68b42;
  --bg:#08090d;
  --card:#151820;
- --white:#ffffff;
- --muted:#bfc3ce;
+ --red:#ff5964;
+ --green:#8ff0b0;
 }
 
 body{
  background:var(--bg);
- color:var(--white);
+ color:#fff;
  font-family:Arial,sans-serif;
  line-height:1.7;
  overflow-x:hidden;
@@ -54,7 +53,6 @@ header{
  padding:65px 15px 50px;
  background:linear-gradient(145deg,#292015,#111116,#08090d);
  border-bottom:1px solid #71552d;
- position:relative;
 }
 
 .tag{
@@ -109,7 +107,7 @@ h2{
 }
 
 .small{
- color:var(--muted);
+ color:#bfc3ce;
  font-size:13px;
 }
 
@@ -170,12 +168,13 @@ th{
  font-size:13px;
 }
 
+/* CONFIRMED STUDENT LIST - RED */
 td{
- color:#fff;
+ color:#ff5964;
  padding:14px 12px;
  border-bottom:1px solid #3d414c;
  font-size:14px;
- font-weight:500;
+ font-weight:600;
 }
 
 tbody tr:nth-child(even){
@@ -186,8 +185,9 @@ tbody tr:nth-child(odd){
  background:#171a23;
 }
 
+/* BOOKING STATUS - GREEN */
 .status{
- color:#8ff0b0;
+ color:#8ff0b0 !important;
  font-weight:bold;
  font-size:12px;
 }
@@ -276,7 +276,9 @@ a{color:var(--gold);text-decoration:none}
  <p>Ramchandrapur, Jajpur, Odisha</p>
  <br>
  <div class="tag">19 DECEMBER 2026</div>
- <p style="color:#e5c27a;margin-top:12px">✧ A JOURNEY OF LEARNING & MEMORIES ✧</p>
+ <p style="color:#e5c27a;margin-top:12px">
+ ✧ A JOURNEY OF LEARNING & MEMORIES ✧
+ </p>
 </header>
 
 <main class="container">
@@ -376,8 +378,6 @@ a{color:var(--gold);text-decoration:none}
  <p><strong>Student Seats:</strong> 33</p>
 </div>
 
-<!-- ADMIN PANEL -->
-
 <div class="admin">
 
  <h2 style="margin-top:0">✦ Admin Dashboard</h2>
@@ -403,9 +403,7 @@ a{color:var(--gold);text-decoration:none}
    Export Booking Data
   </button>
 
-  <button class="danger" onclick="logout()">
-   Logout
-  </button>
+  <button class="danger" onclick="logout()">Logout</button>
 
   <p class="note">
    Add or remove students. Serial numbers and seat availability
@@ -415,8 +413,7 @@ a{color:var(--gold);text-decoration:none}
  </div>
 
  <p class="note">
-  Changes are saved in this browser only. For updates visible
-  to everyone, connect a shared online database.
+  Changes are saved in this browser only. Export your data regularly.
  </p>
 
 </div>
@@ -424,7 +421,7 @@ a{color:var(--gold);text-decoration:none}
 </main>
 
 <footer>
- <p>✦ ORGANised BY ✦</p>
+ <p>✦ ORGANISED BY ✦</p>
  <br>
  <strong>DEPARTMENT OF ZOOLOGY</strong>
  <p>Gopabandhu Choudhary Degree College</p>
@@ -471,7 +468,6 @@ try{
  students=[...originalStudents];
 }
 
-// SAVE BOOKINGS
 function saveData(){
  localStorage.setItem(
   "zoologyTourStudents",
@@ -479,7 +475,6 @@ function saveData(){
  );
 }
 
-// UPDATE WEBSITE
 function updateWebsite(){
 
  const booked=students.length;
@@ -539,7 +534,6 @@ function updateWebsite(){
  });
 }
 
-// ADMIN LOGIN
 function login(){
 
  const entered=document.getElementById("password").value;
@@ -563,7 +557,6 @@ function login(){
  }
 }
 
-// LOGOUT
 function logout(){
 
  sessionStorage.removeItem("tourAdmin");
@@ -577,7 +570,6 @@ function logout(){
  updateWebsite();
 }
 
-// ADD STUDENT
 function addStudent(){
 
  if(sessionStorage.getItem("tourAdmin")!=="yes")return;
@@ -602,7 +594,6 @@ function addStudent(){
  alert("Student booking added successfully!");
 }
 
-// REMOVE STUDENT
 function removeStudent(index){
 
  if(sessionStorage.getItem("tourAdmin")!=="yes")return;
@@ -616,7 +607,6 @@ function removeStudent(index){
  }
 }
 
-// EXPORT DATA
 function exportData(){
 
  if(sessionStorage.getItem("tourAdmin")!=="yes")return;
@@ -650,7 +640,7 @@ function exportData(){
  URL.revokeObjectURL(url);
 }
 
-// SPARKLE GENERATOR
+// GOLDEN SPARKLES
 const sparkleBox=document.getElementById("sparkles");
 
 for(let i=0;i<65;i++){
@@ -672,6 +662,5 @@ for(let i=0;i<65;i++){
 updateWebsite();
 
 </script>
-
 </body>
 </html>
