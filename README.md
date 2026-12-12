@@ -1,11 +1,11 @@
-# studytour
 
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Sambalpur Study Tour 2026 | Zoology</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sambalpur Study Tour 2026 | Zoology Department</title>
+
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 :root{--gold:#d8b46a;--bg:#090b10;--card:#151821}
@@ -21,7 +21,7 @@ h2{color:var(--gold);font-family:Georgia,serif;font-size:24px;margin:32px 0 16px
 .number{font-size:32px;color:var(--gold);font-weight:bold}
 .small{color:#a7aab3;font-size:13px}
 .progress{height:10px;background:#30333b;border-radius:20px;overflow:hidden;margin:15px 0}
-.progress span{display:block;height:100%;background:var(--gold);width:21.21%;transition:.3s}
+.progress span{display:block;height:100%;background:var(--gold);transition:.3s}
 .destination{background:var(--card);padding:15px;margin:12px 0;border-left:3px solid var(--gold);border-radius:8px}
 .destination h3{color:var(--gold)}
 .info p{padding:5px 0}
@@ -46,6 +46,7 @@ a{color:var(--gold)}
 </head>
 
 <body>
+
 <header>
 <div class="tag">DEPARTMENT OF ZOOLOGY</div>
 <h1>SAMBALPUR<br>STUDY TOUR 2026</h1>
@@ -65,14 +66,14 @@ a{color:var(--gold)}
 <div class="card"><div class="number" id="available">26</div><div class="small">Student Seats Available</div></div>
 </div>
 
-<h2>Seat Availability</h2>
+<h2>Student Seat Availability</h2>
 <div class="card">
 <div style="display:flex;justify-content:space-between">
-<strong>Student Booking Progress</strong>
+<strong>Booking Progress</strong>
 <strong id="percentage" style="color:var(--gold)">21%</strong>
 </div>
 <div class="progress"><span id="progress"></span></div>
-<p class="small" id="progressText">7 out of 33 seats booked.</p>
+<p class="small" id="progressText"></p>
 </div>
 
 <h2>Places to Visit</h2>
@@ -88,7 +89,7 @@ a{color:var(--gold)}
 </div>
 <div class="table-wrap">
 <table>
-<thead><tr><th>Sl. No.</th><th>Student Name</th><th>Status</th></tr></thead>
+<thead><tr><th>Sl. No.</th><th>Student Name</th><th>Status</th><th id="actionHeader" class="hidden">Action</th></tr></thead>
 <tbody id="studentList"></tbody>
 </table>
 </div>
@@ -105,7 +106,6 @@ a{color:var(--gold)}
 <p><strong>Student Seats:</strong> 33</p>
 </div>
 
-<!-- ADMIN LOGIN -->
 <div class="admin">
 <h2 style="margin-top:0">Admin Panel</h2>
 <p class="small">Only authorised administrator can manage bookings.</p>
@@ -121,9 +121,9 @@ a{color:var(--gold)}
 <button onclick="addStudent()">+ Add Student</button>
 <button class="secondary" onclick="exportData()">Export Booking Data</button>
 <button class="danger" onclick="logout()">Logout</button>
-<p class="note">To remove a booking, use the Remove button beside the student's name.</p>
+<p class="note">Use Remove beside a student's name to cancel a booking.</p>
 </div>
-<p class="note">Local browser storage is used in this version. Export your booking data regularly.</p>
+<p class="note">Changes are saved in this browser. Export your data regularly.</p>
 </div>
 
 </main>
@@ -137,15 +137,17 @@ a{color:var(--gold)}
 <strong>Biraja Prasad Jena</strong>
 <p>President, GC College</p>
 <br>
-<p>Instagram: <a href="https://instagram.com/liskun01" target="_blank">@liskun01</a></p>
+<p>Instagram:
+<a href="https://instagram.com/liskun01" target="_blank">@liskun01</a>
+</p>
 <br>
 <p>© 2026 | Sambalpur Study Tour</p>
 </footer>
 
 <script>
-const ADMIN_PASSWORD="CHANGE_THIS_PASSWORD";
+const ADMIN_PASSWORD = "Liskun@#012";
 
-const originalStudents=[
+const originalStudents = [
 "Sudhruti Ray",
 "Sradha Suman Jena",
 "Pramod Kumar Pradhan",
@@ -156,125 +158,147 @@ const originalStudents=[
 ];
 
 let students;
-try{
- const saved=localStorage.getItem("zoologyTourStudents");
- students=saved?JSON.parse(saved):[...originalStudents];
- if(!Array.isArray(students)||students.length>33||
- students.some(s=>typeof s!=="string")) students=[...originalStudents];
-}catch(e){students=[...originalStudents]}
-
-function saveData(){
- localStorage.setItem("zoologyTourStudents",JSON.stringify(students));
+try {
+ const saved = localStorage.getItem("zoologyTourStudents");
+ students = saved ? JSON.parse(saved) : [...originalStudents];
+ if (!Array.isArray(students) || students.length > 33 ||
+ students.some(s => typeof s !== "string")) {
+  students = [...originalStudents];
+ }
+} catch(e) {
+ students = [...originalStudents];
 }
 
-function updateWebsite(){
- const booked=students.length;
- const available=33-booked;
- const percentage=booked/33*100;
+function saveData() {
+ localStorage.setItem("zoologyTourStudents", JSON.stringify(students));
+}
 
- document.getElementById("booked").textContent=booked;
- document.getElementById("available").textContent=available;
- document.getElementById("percentage").textContent=Math.round(percentage)+"%";
- document.getElementById("progress").style.width=percentage+"%";
- document.getElementById("progressText").textContent=
- booked+" out of 33 student seats booked. "+available+" available.";
+function updateWebsite() {
+ const booked = students.length;
+ const available = 33 - booked;
+ const percentage = booked / 33 * 100;
 
- const list=document.getElementById("studentList");
- list.innerHTML="";
+ document.getElementById("booked").textContent = booked;
+ document.getElementById("available").textContent = available;
+ document.getElementById("percentage").textContent = Math.round(percentage) + "%";
+ document.getElementById("progress").style.width = percentage + "%";
+ document.getElementById("progressText").textContent =
+ booked + " out of 33 student seats booked. " + available + " available.";
 
- students.forEach((name,index)=>{
-  const tr=document.createElement("tr");
-  const serial=document.createElement("td");
-  serial.textContent=index+1;
-  const student=document.createElement("td");
-  student.textContent=name;
-  const status=document.createElement("td");
-  status.className="status";
-  status.textContent="BOOKED";
-  tr.append(serial,student,status);
+ const list = document.getElementById("studentList");
+ list.innerHTML = "";
 
-  if(sessionStorage.getItem("tourAdmin")==="yes"){
-   const action=document.createElement("td");
-   const btn=document.createElement("button");
-   btn.className="danger";
-   btn.textContent="Remove";
-   btn.onclick=()=>removeStudent(index);
+ const admin = sessionStorage.getItem("tourAdmin") === "yes";
+ document.getElementById("actionHeader").classList.toggle("hidden", !admin);
+
+ students.forEach((name, index) => {
+  const tr = document.createElement("tr");
+
+  const serial = document.createElement("td");
+  serial.textContent = index + 1;
+
+  const student = document.createElement("td");
+  student.textContent = name;
+
+  const status = document.createElement("td");
+  status.className = "status";
+  status.textContent = "BOOKED";
+
+  tr.append(serial, student, status);
+
+  if (admin) {
+   const action = document.createElement("td");
+   const btn = document.createElement("button");
+   btn.className = "danger";
+   btn.textContent = "Remove";
+   btn.onclick = () => removeStudent(index);
    action.appendChild(btn);
    tr.appendChild(action);
   }
+
   list.appendChild(tr);
  });
 }
 
-function login(){
- const entered=document.getElementById("password").value;
- if(entered===ADMIN_PASSWORD && ADMIN_PASSWORD!=="CHANGE_THIS_PASSWORD"){
-  sessionStorage.setItem("tourAdmin","yes");
+function login() {
+ const entered = document.getElementById("password").value;
+
+ if (entered === ADMIN_PASSWORD) {
+  sessionStorage.setItem("tourAdmin", "yes");
   document.getElementById("loginArea").classList.add("hidden");
   document.getElementById("adminArea").classList.remove("hidden");
+  document.getElementById("password").value = "";
   updateWebsite();
- }else{
-  alert("Incorrect password! Change the default password in the code first.");
+ } else {
+  alert("Incorrect password!");
  }
 }
 
-function logout(){
+function logout() {
  sessionStorage.removeItem("tourAdmin");
  document.getElementById("loginArea").classList.remove("hidden");
  document.getElementById("adminArea").classList.add("hidden");
- document.getElementById("password").value="";
  updateWebsite();
 }
 
-function addStudent(){
- if(sessionStorage.getItem("tourAdmin")!=="yes")return;
- const input=document.getElementById("studentName");
- const name=input.value.trim();
+function addStudent() {
+ if (sessionStorage.getItem("tourAdmin") !== "yes") return;
 
- if(!name)return alert("Enter a student name.");
- if(students.length>=33)return alert("All student seats are booked!");
- if(students.some(s=>s.toLowerCase()===name.toLowerCase()))
- return alert("Student already booked!");
+ const input = document.getElementById("studentName");
+ const name = input.value.trim();
+
+ if (!name) return alert("Enter a student name.");
+ if (students.length >= 33) return alert("All 33 student seats are booked!");
+ if (students.some(s => s.toLowerCase() === name.toLowerCase()))
+  return alert("Student already booked!");
 
  students.push(name);
  saveData();
- input.value="";
+ input.value = "";
  updateWebsite();
- alert("Booking added successfully!");
+ alert("Student booking added successfully!");
 }
 
-function removeStudent(index){
- if(sessionStorage.getItem("tourAdmin")!=="yes")return;
- if(confirm("Remove "+students[index]+" from the booking list?")){
-  students.splice(index,1);
+function removeStudent(index) {
+ if (sessionStorage.getItem("tourAdmin") !== "yes") return;
+
+ if (confirm("Remove " + students[index] + " from the booking list?")) {
+  students.splice(index, 1);
   saveData();
   updateWebsite();
  }
 }
 
-function exportData(){
- if(sessionStorage.getItem("tourAdmin")!=="yes")return;
- const data={
-  department:"Department of Zoology",
-  college:"Gopabandhu Choudhary Degree College",
-  tourDate:"19 December 2026",
-  fee:1400,
-  totalSeats:41,
-  staffReserved:8,
-  studentCapacity:33,
-  students:students,
-  availableSeats:33-students.length
+function exportData() {
+ if (sessionStorage.getItem("tourAdmin") !== "yes") return;
+
+ const data = {
+  department: "Department of Zoology",
+  college: "Gopabandhu Choudhary Degree College",
+  tourDate: "19 December 2026",
+  departureDate: "18 December 2026",
+  fee: 1400,
+  totalSeats: 41,
+  staffReserved: 8,
+  studentCapacity: 33,
+  students: students,
+  availableSeats: 33 - students.length
  };
- const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
- const url=URL.createObjectURL(blob);
- const a=document.createElement("a");
- a.href=url;
- a.download="Sambalpur-Tour-Bookings.json";
+
+ const blob = new Blob([JSON.stringify(data, null, 2)], {
+  type: "application/json"
+ });
+
+ const url = URL.createObjectURL(blob);
+ const a = document.createElement("a");
+ a.href = url;
+ a.download = "Sambalpur-Tour-Bookings.json";
  a.click();
  URL.revokeObjectURL(url);
 }
 
 updateWebsite();
 </script>
+
 </body>
 </html>
