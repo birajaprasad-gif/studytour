@@ -349,7 +349,7 @@ audio{
   margin-top:8px;
 }
 
-/* RULES & GUIDELINES - FLEX LAYOUT */
+/* RULES */
 
 .rules-list{
   display:flex !important;
@@ -366,26 +366,21 @@ audio{
   flex-wrap:nowrap !important;
   align-items:flex-start !important;
   justify-content:flex-start !important;
-
   width:100% !important;
   height:auto !important;
   min-height:0 !important;
   max-height:none !important;
   min-width:0 !important;
-
   padding:16px !important;
   margin:0 !important;
   gap:13px !important;
-
   box-sizing:border-box !important;
   background:linear-gradient(135deg,#1b2b40,#111c2c);
   border:1px solid rgba(230,189,112,.30);
   border-radius:15px;
-
   color:#f0f3f9;
   font-size:14px;
   line-height:1.75;
-
   overflow:visible !important;
   white-space:normal !important;
   box-shadow:0 7px 22px rgba(0,0,0,.20);
@@ -395,16 +390,13 @@ audio{
   display:flex !important;
   align-items:center;
   justify-content:center;
-
   flex:0 0 34px !important;
   width:34px !important;
   min-width:34px !important;
   height:34px !important;
-
   border-radius:50%;
   background:linear-gradient(145deg,#f5d99d,#c39449);
   color:#17120a;
-
   font-size:12px;
   font-weight:800;
   line-height:1;
@@ -412,20 +404,16 @@ audio{
 
 .rules-list .rule-text{
   display:block !important;
-
   flex:1 1 auto !important;
   width:auto !important;
   min-width:0 !important;
   max-width:100% !important;
-
   height:auto !important;
   margin:0 !important;
   padding:0 !important;
-
   color:#edf1f8;
   font-size:14px;
   line-height:1.75;
-
   white-space:normal !important;
   overflow:visible !important;
   overflow-wrap:break-word !important;
@@ -1023,8 +1011,8 @@ main,header,footer{
     </div>
 
     <div class="seat-numbers">
-      <span>Booked: <strong id="bookedCount">7</strong></span>
-      <span>Available: <strong id="availableCount">26</strong></span>
+      <span>Booked: <strong id="bookedCount">10</strong></span>
+      <span>Available: <strong id="availableCount">23</strong></span>
     </div>
 
   </div>
@@ -1137,7 +1125,10 @@ const initialStudents = [
   "Madhusmita Behera",
   "Puja Rani Baral",
   "Smitarani Das",
-  "Arpita Sahoo"
+  "Arpita Sahoo",
+  "Manisha Mallick",
+  "Jyotiranjan Das",
+  "Biraja Prasad Jena"
 ];
 
 let students;
