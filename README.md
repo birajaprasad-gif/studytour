@@ -92,7 +92,7 @@ h1{
   gap:16px;
   flex-wrap:wrap;
 }
-.music-info{display:flex;align-items:center;gap:13px}
+.music-info{display:flex;align-items:center;gap:13px;min-width:0}
 .music-icon{
   width:46px;height:46px;border-radius:50%;
   display:grid;place-items:center;
@@ -100,6 +100,7 @@ h1{
   color:#ffe5aa;
   font-size:22px;
   box-shadow:0 0 20px rgba(230,189,112,.15);
+  flex-shrink:0;
 }
 .music-info h3{font-size:16px;color:#ffe2a0}
 .music-info p{font-size:12px;color:#c0cada}
@@ -117,6 +118,7 @@ audio{width:min(100%,310px);height:40px}
   border:1px solid var(--border);
   background:linear-gradient(145deg,#1a2435,#101725);
   box-shadow:0 8px 25px rgba(0,0,0,.24);
+  min-width:0;
 }
 .photo img{
   width:100%;
@@ -168,6 +170,7 @@ audio{width:min(100%,310px);height:40px}
   color:#ffe2a0;
   font-size:14px;
   box-shadow:0 5px 18px rgba(0,0,0,.18);
+  min-width:0;
 }
 
 /* COUNTDOWN */
@@ -240,42 +243,110 @@ audio{width:min(100%,310px);height:40px}
   margin-top:8px;
 }
 
-/* RULES */
+/* RULES & GUIDELINES - COMPLETE LAYOUT FIX */
 .rules-list{
-  display:flex;
-  flex-direction:column;
-  gap:12px;
-  width:100%;
-}
-.rule{
-  display:flex;
-  align-items:flex-start;
-  gap:12px;
+  display:grid !important;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  align-items:stretch;
+  gap:14px;
   width:100%;
   min-width:0;
-  padding:15px;
-  background:linear-gradient(110deg,rgba(30,43,63,.96),rgba(17,26,42,.96));
-  border:1px solid rgba(230,189,112,.24);
-  border-radius:12px;
-  font-size:14px;
+}
+
+.rules-list .rule{
+  display:grid !important;
+  grid-template-columns:34px minmax(0,1fr) !important;
+  align-items:start !important;
+  justify-content:initial !important;
+  gap:12px;
+
+  width:100% !important;
+  height:auto !important;
+  min-height:0 !important;
+  max-height:none !important;
+  min-width:0;
+
+  padding:17px;
+  margin:0;
+
+  box-sizing:border-box;
+  background:linear-gradient(135deg,#1b2b40,#111c2c);
+  border:1px solid rgba(230,189,112,.30);
+  border-radius:15px;
+
   color:#f0f3f9;
-  white-space:normal;
-  overflow:visible;
-  box-shadow:0 5px 18px rgba(0,0,0,.16);
+  font-size:14px;
+  line-height:1.7;
+
+  white-space:normal !important;
+  overflow:visible !important;
+  box-shadow:0 7px 22px rgba(0,0,0,.20);
 }
-.rule-icon{
-  color:#ffe2a0;
-  font-size:18px;
-  flex:0 0 20px;
-  line-height:1.5;
+
+.rules-list .rule-icon{
+  display:flex !important;
+  align-items:center;
+  justify-content:center;
+
+  width:34px;
+  height:34px;
+  min-width:34px;
+  flex:none;
+
+  border-radius:50%;
+  background:linear-gradient(145deg,#f5d99d,#c39449);
+  color:#17120a;
+
+  font-size:13px;
+  font-weight:800;
+  line-height:1;
 }
-.rule span:last-child{
-  flex:1;
+
+.rules-list .rule > span:last-child{
+  display:block !important;
+  position:relative;
+
+  width:auto !important;
+  height:auto !important;
   min-width:0;
+  min-height:0;
+
+  flex:none;
+  align-self:start;
+
+  color:#edf1f8;
+  font-size:14px;
+  line-height:1.75;
+
+  white-space:normal !important;
+  overflow:visible !important;
   overflow-wrap:anywhere;
   word-break:normal;
-  white-space:normal;
-  line-height:1.7;
+}
+
+@media(max-width:600px){
+  .rules-list{
+    grid-template-columns:minmax(0,1fr) !important;
+    gap:12px;
+  }
+
+  .rules-list .rule{
+    grid-template-columns:31px minmax(0,1fr) !important;
+    gap:11px;
+    padding:15px;
+    font-size:13px;
+  }
+
+  .rules-list .rule-icon{
+    width:31px;
+    height:31px;
+    min-width:31px;
+  }
+
+  .rules-list .rule > span:last-child{
+    font-size:13px;
+    line-height:1.75;
+  }
 }
 
 /* SEATS */
@@ -409,6 +480,10 @@ footer strong{color:#ffe2a0}
 footer a{color:#ffe2a0;text-decoration:none}
 
 /* SPARKLES */
+#sparkles{
+  position:relative;
+  z-index:0;
+}
 .sparkle{
   position:fixed;
   z-index:0;
@@ -422,7 +497,7 @@ footer a{color:#ffe2a0;text-decoration:none}
 }
 main,header,footer{position:relative;z-index:1}
 
-/* MOBILE */
+/* MOBILE RESPONSIVENESS */
 @media(max-width:520px){
   .container{width:calc(100% - 28px)}
   header{padding:27px 0 21px}
@@ -442,7 +517,8 @@ main,header,footer{position:relative;z-index:1}
   .countdown{gap:6px}
   .time-box{padding:12px 3px}
   .time-box span{font-size:9px}
-  .rule{padding:13px;font-size:13px}
+  .admin{padding:15px}
+  .btn{padding:10px 12px;font-size:13px}
 }
 </style>
 </head>
@@ -613,52 +689,52 @@ main,header,footer{position:relative;z-index:1}
   <div class="rules-list">
 
     <div class="rule">
-      <span class="rule-icon">✦</span>
+      <span class="rule-icon">01</span>
       <span>All students must report at the designated departure point before 9:00 PM on 18 December 2026.</span>
     </div>
 
     <div class="rule">
-      <span class="rule-icon">✦</span>
+      <span class="rule-icon">02</span>
       <span>Carry your college identity card and any necessary personal identification.</span>
     </div>
 
     <div class="rule">
-      <span class="rule-icon">✦</span>
+      <span class="rule-icon">03</span>
       <span>Follow the instructions of the teachers and tour coordinators at all times.</span>
     </div>
 
     <div class="rule">
-      <span class="rule-icon">✦</span>
+      <span class="rule-icon">04</span>
       <span>Maintain discipline and cooperate with fellow students throughout the journey.</span>
     </div>
 
     <div class="rule">
-      <span class="rule-icon">✦</span>
+      <span class="rule-icon">05</span>
       <span>Do not leave the group or travel independently without permission.</span>
     </div>
 
     <div class="rule">
-      <span class="rule-icon">✦</span>
+      <span class="rule-icon">06</span>
       <span>Keep the bus and all visiting places clean. Do not litter.</span>
     </div>
 
     <div class="rule">
-      <span class="rule-icon">✦</span>
+      <span class="rule-icon">07</span>
       <span>Take care of your personal belongings, money and electronic devices.</span>
     </div>
 
     <div class="rule">
-      <span class="rule-icon">✦</span>
+      <span class="rule-icon">08</span>
       <span>Respect local customs, religious places and public property.</span>
     </div>
 
     <div class="rule">
-      <span class="rule-icon">✦</span>
+      <span class="rule-icon">09</span>
       <span>Inform a teacher or coordinator immediately if you face any problem or emergency.</span>
     </div>
 
     <div class="rule">
-      <span class="rule-icon">✦</span>
+      <span class="rule-icon">10</span>
       <span>Be punctual at every destination and return to the bus at the instructed time.</span>
     </div>
 
@@ -764,8 +840,8 @@ main,header,footer{position:relative;z-index:1}
 <script>
 const TOTAL_STUDENT_SEATS = 33;
 
-/* Set your own admin password before publishing.
-   This client-side password is not secure for a public website. */
+/* Change this password before publishing.
+   Client-side passwords are visible in website source code. */
 const ADMIN_PASSWORD = "CHANGE_THIS_PASSWORD";
 
 const STORAGE_KEY = "zoologyTourStudents";
