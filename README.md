@@ -1,10 +1,15 @@
 
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#080b10">
 <title>Sambalpur Study Tour 2026 | Department of Zoology</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Oriya:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
 <style>
 :root{
@@ -445,7 +450,7 @@ main,header,footer{position:relative;z-index:1}
       <h3>Share Our Journey</h3>
       <p>Let your friends know about the Sambalpur Study Tour 2026.</p>
       <p class="share-highlight">CREATE YOUR STORY · SHARE THE MEMORIES</p>
-      <p>Create a premium story poster with our bus photo and tour details.</p>
+      <p>Create a premium bilingual story poster with our bus photo and tour details.</p>
       <button class="story-share-btn" id="storyShareButton" onclick="shareTourStory()">
         ◎ &nbsp; CREATE & SHARE STORY
       </button>
@@ -680,7 +685,7 @@ updateCountdown();
 setInterval(updateCountdown,1000);
 
 
-/* PREMIUM INSTAGRAM STORY POSTER */
+/* PREMIUM BILINGUAL INSTAGRAM STORY POSTER */
 
 const TOUR_WEBSITE = "https://birajaprasad-gif.github.io/studytour/";
 
@@ -719,6 +724,32 @@ function drawCentered(ctx,text,x,y,font,color){
   ctx.font = font;
   ctx.fillStyle = color;
   ctx.textAlign = "center";
+  ctx.textBaseline = "alphabetic";
+  ctx.fillText(text,x,y);
+}
+
+function drawFit(ctx,text,x,y,maxWidth,font,color){
+  ctx.font = font;
+  let size = parseInt(font.match(/\d+/)?.[0] || "24",10);
+  const family = font.replace(/bold\s+|normal\s+|\d+px\s*/g,"").trim() || "Arial";
+  const weight = font.startsWith("bold") ? "bold" : "normal";
+
+  while(ctx.measureText(text).width > maxWidth && size > 13){
+    size -= 1;
+    ctx.font = `${weight} ${size}px ${family}`;
+  }
+
+  ctx.fillStyle = color;
+  ctx.textAlign = "center";
+  ctx.textBaseline = "alphabetic";
+  ctx.fillText(text,x,y);
+}
+
+function drawOdia(ctx,text,x,y,size,color="#fff0c9",weight=700){
+  ctx.font = `${weight} ${size}px "Noto Sans Oriya", "Kalinga", sans-serif`;
+  ctx.fillStyle = color;
+  ctx.textAlign = "center";
+  ctx.textBaseline = "alphabetic";
   ctx.fillText(text,x,y);
 }
 
@@ -729,6 +760,14 @@ async function createStoryPoster(){
   canvas.width = W;
   canvas.height = H;
   const ctx = canvas.getContext("2d");
+
+  // Wait for the Odia font before drawing text.
+  try{
+    await document.fonts.load('700 28px "Noto Sans Oriya"');
+    await document.fonts.ready;
+  }catch(error){
+    console.warn("Odia font could not be loaded. Using the device font instead.",error);
+  }
 
   const bus = await loadBusPhoto();
 
@@ -745,6 +784,13 @@ async function createStoryPoster(){
   glow.addColorStop(0,"rgba(230,189,112,.27)");
   glow.addColorStop(1,"rgba(230,189,112,0)");
   ctx.fillStyle = glow;
+  ctx.fillRect(0,0,W,H);
+
+  // Subtle bottom glow
+  const bottomGlow = ctx.createRadialGradient(540,1550,20,540,1550,650);
+  bottomGlow.addColorStop(0,"rgba(230,189,112,.10)");
+  bottomGlow.addColorStop(1,"rgba(230,189,112,0)");
+  ctx.fillStyle = bottomGlow;
   ctx.fillRect(0,0,W,H);
 
   // Double premium frame
@@ -770,114 +816,147 @@ async function createStoryPoster(){
     ctx.stroke();
   });
 
-  // Top label
-  drawCentered(ctx,"GOPABANDHU CHOUDHARY DEGREE COLLEGE",540,125,
-    "bold 25px Arial","#f4d99f");
-  drawCentered(ctx,"DEPARTMENT OF ZOOLOGY",540,172,
-    "bold 27px Arial","#ffffff");
+  /* ---------------- ENGLISH SECTION ---------------- */
 
-  // Main headline
-  drawCentered(ctx,"THE GRAND",540,275,
-    "bold 37px Arial","#d7dfeb");
-  drawCentered(ctx,"SAMBALPUR",540,370,
-    "bold 91px Arial","#fff0c9");
-  drawCentered(ctx,"STUDY TOUR",540,460,
-    "bold 79px Arial","#e6bd70");
-  drawCentered(ctx,"2026",540,535,
-    "bold 55px Arial","#fff0c9");
+  drawFit(ctx,"GOPABANDHU CHOUDHARY DEGREE COLLEGE",540,105,900,
+    'bold 25px Arial',"#f4d99f");
 
-  // Decorative divider
-  ctx.strokeStyle = "rgba(230,189,112,.8)";
-  ctx.lineWidth = 2;
-  ctx.beginPath();
-  ctx.moveTo(180,570);
-  ctx.lineTo(900,570);
-  ctx.stroke();
-  drawCentered(ctx,"LEARNING  •  EXPLORATION  •  MEMORIES",540,615,
-    "bold 23px Arial","#d9e1ee");
+  drawCentered(ctx,"DEPARTMENT OF ZOOLOGY",540,150,
+    "bold 26px Arial","#ffffff");
 
-  // Bus photo with frame
-  const px=85, py=665, pw=910, ph=500;
+  drawCentered(ctx,"THE GRAND",540,220,
+    "bold 31px Arial","#d7dfeb");
+
+  drawCentered(ctx,"SAMBALPUR",540,305,
+    "bold 83px Arial","#fff0c9");
+
+  drawCentered(ctx,"STUDY TOUR 2026",540,385,
+    "bold 57px Arial","#e6bd70");
+
+  drawCentered(ctx,"LEARNING  •  EXPLORATION  •  MEMORIES",540,425,
+    "bold 19px Arial","#d9e1ee");
+
+  // Bus photo with premium frame
+  const px=85, py=455, pw=910, ph=350;
+
   ctx.save();
-  roundRect(ctx,px,py,pw,ph,27);
+  roundRect(ctx,px,py,pw,ph,25);
   ctx.clip();
   drawCover(ctx,bus,px,py,pw,ph);
 
-  const shade = ctx.createLinearGradient(0,py+260,0,py+ph);
+  const shade = ctx.createLinearGradient(0,py+180,0,py+ph);
   shade.addColorStop(0,"rgba(5,10,20,0)");
-  shade.addColorStop(1,"rgba(5,10,20,.62)");
+  shade.addColorStop(1,"rgba(5,10,20,.55)");
   ctx.fillStyle = shade;
   ctx.fillRect(px,py,pw,ph);
   ctx.restore();
 
   ctx.strokeStyle = "#e6bd70";
   ctx.lineWidth = 4;
-  roundRect(ctx,px,py,pw,ph,27);
+  roundRect(ctx,px,py,pw,ph,25);
   ctx.stroke();
 
-  // Photo caption
-  drawCentered(ctx,"OUR JOURNEY. OUR MEMORIES.",540,1115,
-    "bold 29px Arial","#ffe5aa");
-
-  // Date information panel
-  ctx.fillStyle = "rgba(230,189,112,.10)";
-  roundRect(ctx,90,1200,900,195,23);
+  // English tour information panel
+  ctx.fillStyle = "rgba(230,189,112,.09)";
+  roundRect(ctx,90,830,900,330,22);
   ctx.fill();
-  ctx.strokeStyle = "rgba(230,189,112,.7)";
+
+  ctx.strokeStyle = "rgba(230,189,112,.65)";
   ctx.lineWidth = 2;
-  roundRect(ctx,90,1200,900,195,23);
+  roundRect(ctx,90,830,900,330,22);
   ctx.stroke();
 
-  drawCentered(ctx,"TOUR DATE",540,1250,
-    "bold 21px Arial","#d8c49c");
-  drawCentered(ctx,"19 DECEMBER 2026",540,1310,
-    "bold 47px Arial","#ffe5aa");
-  drawCentered(ctx,"DEPARTURE  •  18 DECEMBER  •  9:00 PM",540,1360,
-    "bold 24px Arial","#ffffff");
+  drawCentered(ctx,"TOUR DATE",540,875,
+    "bold 19px Arial","#d8c49c");
 
-  // Destination section
-  drawCentered(ctx,"EXPLORE SAMBALPUR",540,1450,
-    "bold 30px Arial","#ffe5aa");
+  drawCentered(ctx,"19 DECEMBER 2026",540,925,
+    "bold 42px Arial","#ffe5aa");
 
-  const destinations = [
-    "SAMALESWARI TEMPLE",
-    "GHANTESWARI TEMPLE",
-    "ZERO POINT",
-    "NEHRU MINAR"
+  drawCentered(ctx,"DEPARTURE",540,975,
+    "bold 18px Arial","#d8c49c");
+
+  drawCentered(ctx,"18 DECEMBER  •  9:00 PM",540,1018,
+    "bold 27px Arial","#ffffff");
+
+  drawCentered(ctx,"EXPLORE SAMBALPUR",540,1080,
+    "bold 25px Arial","#ffe5aa");
+
+  // English destinations
+  const englishDestinations = [
+    ["SAMALESWARI TEMPLE",310,1120],
+    ["GHANTESWARI TEMPLE",770,1120],
+    ["ZERO POINT",310,1145],
+    ["NEHRU MINAR",770,1145]
   ];
 
-  const positions = [
-    [310,1515],[770,1515],[310,1570],[770,1570]
-  ];
-
-  ctx.textAlign = "center";
-  ctx.font = "bold 21px Arial";
-  ctx.fillStyle = "#e8edf6";
-  destinations.forEach((name,i)=>{
-    ctx.fillText("✦  "+name,positions[i][0],positions[i][1]);
+  englishDestinations.forEach(([name,x,y])=>{
+    drawFit(ctx,"✦  "+name,x,y,410,"bold 18px Arial","#e8edf6");
   });
 
-  // Link sticker placeholder - leave clear for Instagram sticker
-  ctx.fillStyle = "rgba(230,189,112,.12)";
-  roundRect(ctx,125,1620,830,155,24);
+  /* ---------------- ODIA SECTION ---------------- */
+
+  // Elegant divider separating the two languages
+  ctx.strokeStyle = "rgba(230,189,112,.8)";
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.moveTo(180,1200);
+  ctx.lineTo(900,1200);
+  ctx.stroke();
+
+  // Odia college and department
+  drawOdia(ctx,"ଗୋପବନ୍ଧୁ ଚୌଧୁରୀ ଡିଗ୍ରୀ କଲେଜ",540,1250,30,"#f4d99f",700);
+  drawOdia(ctx,"ପ୍ରାଣୀ ବିଜ୍ଞାନ ବିଭାଗ",540,1295,27,"#ffffff",700);
+
+  // Odia main headline
+  drawOdia(ctx,"ସମ୍ବଲପୁର",540,1380,63,"#fff0c9",800);
+  drawOdia(ctx,"ଶିକ୍ଷାମୂଳକ ଭ୍ରମଣ ୨୦୨୬",540,1430,36,"#e6bd70",700);
+
+  drawOdia(ctx,"ଶିକ୍ଷା  •  ଅନୁସନ୍ଧାନ  •  ସ୍ମୃତି",540,1470,23,"#d9e1ee",600);
+
+  // Odia tour details
+  ctx.fillStyle = "rgba(230,189,112,.08)";
+  roundRect(ctx,105,1490,870,190,18);
   ctx.fill();
+
+  ctx.strokeStyle = "rgba(230,189,112,.45)";
+  ctx.lineWidth = 1.5;
+  roundRect(ctx,105,1490,870,190,18);
+  ctx.stroke();
+
+  drawOdia(ctx,"ଭ୍ରମଣ ତାରିଖ",540,1530,25,"#d8c49c",600);
+  drawOdia(ctx,"୧୯ ଡିସେମ୍ବର ୨୦୨୬",540,1570,33,"#ffe5aa",800);
+
+  drawOdia(ctx,"ପ୍ରସ୍ଥାନ  •  ୧୮ ଡିସେମ୍ବର  •  ରାତି ୯ଟା",540,1620,23,"#ffffff",600);
+
+  drawOdia(ctx,"ସମ୍ବଲପୁରର ଦର୍ଶନୀୟ ସ୍ଥାନ",540,1715,27,"#ffe5aa",700);
+
+  // Odia destinations in two columns
+  drawOdia(ctx,"✦ ମା' ସମଲେଶ୍ୱରୀ ମନ୍ଦିର",310,1760,21,"#e8edf6",600);
+  drawOdia(ctx,"✦ ଘଣ୍ଟେଶ୍ୱରୀ ମନ୍ଦିର",770,1760,21,"#e8edf6",600);
+
+  drawOdia(ctx,"✦ ଜିରୋ ପଏଣ୍ଟ",310,1800,21,"#e8edf6",600);
+  drawOdia(ctx,"✦ ନେହେରୁ ମିନାର",770,1800,21,"#e8edf6",600);
+
+  // Instagram Link Sticker placeholder
+  ctx.fillStyle = "rgba(230,189,112,.13)";
+  roundRect(ctx,145,1820,790,75,17);
+  ctx.fill();
+
   ctx.strokeStyle = "#e6bd70";
-  ctx.lineWidth = 3;
-  ctx.setLineDash([12,9]);
-  roundRect(ctx,125,1620,830,155,24);
+  ctx.lineWidth = 2.5;
+  ctx.setLineDash([10,7]);
+  roundRect(ctx,145,1820,790,75,17);
   ctx.stroke();
   ctx.setLineDash([]);
 
-  drawCentered(ctx,"TAP HERE TO EXPLORE",540,1675,
-    "bold 33px Arial","#ffe5aa");
-  drawCentered(ctx,"ADD INSTAGRAM LINK STICKER HERE",540,1725,
-    "bold 21px Arial","#ffffff");
+  drawCentered(ctx,"ADD INSTAGRAM LINK STICKER HERE",540,1850,
+    "bold 17px Arial","#ffe5aa");
 
-  // Website address below sticker area
-  drawCentered(ctx,"OFFICIAL TOUR WEBSITE",540,1820,
-    "bold 21px Arial","#d8c49c");
-  drawCentered(ctx,"birajaprasad-gif.github.io/studytour/",540,1860,
-    "bold 22px Arial","#ffe5aa");
+  drawOdia(ctx,"ଇନ୍‌ଷ୍ଟାଗ୍ରାମ୍ ଲିଙ୍କ୍ ଷ୍ଟିକର୍ ଏଠାରେ ଯୋଡ଼ନ୍ତୁ",540,1880,17,"#ffffff",600);
+
+  // Website URL footer
+  drawFit(ctx,"birajaprasad-gif.github.io/studytour/",540,1910,850,
+    "bold 18px Arial","#ffe5aa");
 
   return new Promise((resolve,reject)=>{
     canvas.toBlob(blob=>{
@@ -895,14 +974,14 @@ async function shareTourStory(){
 
   button.disabled = true;
   button.textContent = "CREATING YOUR POSTER...";
-  message.textContent = "Preparing your premium 9:16 Instagram Story...";
+  message.textContent = "Preparing your premium English + Odia 9:16 Instagram Story...";
 
   try{
     const blob = await createStoryPoster();
 
     const file = new File(
       [blob],
-      "Sambalpur-Study-Tour-Instagram-Story.png",
+      "Sambalpur-Study-Tour-Bilingual-Instagram-Story.png",
       {type:"image/png"}
     );
 
@@ -920,7 +999,7 @@ async function shareTourStory(){
       message.textContent = "Opening your phone's sharing menu...";
       await navigator.share(shareData);
       message.textContent =
-        "Poster shared! In Instagram, add a Link Sticker and paste the tour website URL.";
+        "Poster shared! In Instagram Stories, add a Link Sticker and paste: " + TOUR_WEBSITE;
     }else{
       downloadStory(blob);
       message.textContent =
@@ -945,7 +1024,7 @@ function downloadStory(blob){
   const url = URL.createObjectURL(blob);
   const a = document.createElement("a");
   a.href = url;
-  a.download = "Sambalpur-Study-Tour-Instagram-Story.png";
+  a.download = "Sambalpur-Study-Tour-Bilingual-Instagram-Story.png";
   document.body.appendChild(a);
   a.click();
   a.remove();
