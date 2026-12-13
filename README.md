@@ -3,509 +3,672 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#080b10">
+<meta name="theme-color" content="#080d18">
 <title>Sambalpur Study Tour 2026 | Department of Zoology</title>
 
 <style>
 :root{
-  --bg:#070a12;--panel:#141b2a;--gold:#e6bd70;
-  --gold2:#ffe5aa;--text:#f8f7f2;--muted:#b7c0d0;
-  --red:#ff6474;--green:#8ff0b0;--border:rgba(230,189,112,.30);
+  --bg:#080d18;
+  --panel:#111c2c;
+  --panel2:#18263a;
+  --gold:#e6c17c;
+  --gold2:#fff0c9;
+  --text:#f5f4ef;
+  --muted:#aab7c9;
+  --green:#8ee6b0;
+  --red:#ff7b88;
+  --border:rgba(230,193,124,.24);
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{width:100%;scroll-behavior:smooth}
+html{scroll-behavior:smooth}
 body{
-  width:100%;min-width:0;overflow-x:hidden;
   background:
-    radial-gradient(ellipse at 12% 8%,rgba(53,75,126,.30),transparent 36%),
-    radial-gradient(ellipse at 88% 30%,rgba(142,101,40,.15),transparent 34%),
-    radial-gradient(ellipse at 50% 75%,rgba(35,64,105,.17),transparent 40%),
-    linear-gradient(145deg,#080c17,#101725 48%,#080b13);
-  background-attachment:fixed;color:var(--text);
-  font-family:Arial,Helvetica,sans-serif;line-height:1.7;
+    radial-gradient(ellipse at 15% 5%,#263c5c 0%,transparent 35%),
+    radial-gradient(ellipse at 90% 35%,#44331e 0%,transparent 28%),
+    linear-gradient(150deg,#080d18,#101b2b 55%,#080d18);
+  color:var(--text);
+  font-family:Arial,Helvetica,sans-serif;
+  line-height:1.7;
+  overflow-x:hidden;
 }
-img{max-width:100%;display:block}
+img{width:100%;display:block}
 button,input{font:inherit}
-.container{width:min(100% - 28px,1050px);margin-inline:auto}
+a{color:inherit}
+.container{width:min(1100px,calc(100% - 30px));margin:auto}
 
-/* HEADER */
-header{
-  padding:34px 0 25px;text-align:center;
+/* NAVIGATION */
+nav{
+  position:sticky;top:0;z-index:20;
+  background:rgba(8,13,24,.91);
+  backdrop-filter:blur(15px);
   border-bottom:1px solid var(--border);
-  background:radial-gradient(ellipse at center top,rgba(230,189,112,.16),transparent 65%),linear-gradient(180deg,rgba(29,39,59,.96),rgba(8,12,22,.94));
-  box-shadow:0 15px 50px rgba(0,0,0,.22);
 }
-.eyebrow{color:#f2cb81;letter-spacing:3px;font-size:12px;text-transform:uppercase;font-weight:bold}
-h1{
-  background:linear-gradient(110deg,#fff0c9,#e5b85f,#fff0c9);
-  -webkit-background-clip:text;background-clip:text;color:transparent;
-  text-shadow:0 5px 35px rgba(230,189,112,.14);
-  font-size:clamp(28px,6vw,49px);line-height:1.15;
-  margin:13px 0;letter-spacing:1.5px;
+.nav-inner{
+  display:flex;align-items:center;justify-content:space-between;
+  gap:15px;padding:13px 0;
 }
-.subtitle{color:#d4dbea;font-size:14px}
-.college{margin-top:9px;font-size:13px;color:#e2e7f0}
-.section{padding:28px 0}
-.section-title{font-size:23px;color:#ffe2a0;margin-bottom:7px;letter-spacing:.3px;text-shadow:0 2px 18px rgba(230,189,112,.16)}
-.section-desc{color:#b9c5d8;font-size:13px;margin-bottom:19px}
+.brand{font-weight:900;color:var(--gold);font-size:15px;letter-spacing:1px}
+.nav-links{display:flex;gap:17px;flex-wrap:wrap}
+.nav-links a{
+  text-decoration:none;font-size:12px;color:#d8dfeb;
+}
+.nav-links a:hover{color:var(--gold)}
 
-/* MUSIC */
-.music-section{
-  margin:22px auto;padding:19px;border:1px solid var(--border);
-  border-radius:18px;background:linear-gradient(125deg,rgba(36,47,68,.96),rgba(17,25,40,.96));
-  box-shadow:0 12px 35px rgba(0,0,0,.24),inset 0 1px rgba(255,255,255,.05);
-  display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;
+/* HERO */
+.hero{
+  min-height:540px;
+  display:flex;align-items:center;text-align:center;
+  position:relative;overflow:hidden;
+  background:
+    linear-gradient(180deg,rgba(5,10,20,.18),rgba(5,10,20,.90)),
+    url("PICNICBUS1.png") center 55%/cover no-repeat;
+  border-bottom:1px solid var(--border);
 }
-.music-info{display:flex;align-items:center;gap:13px;min-width:0}
-.music-icon{
-  width:46px;height:46px;flex:0 0 46px;border-radius:50%;
-  display:grid;place-items:center;background:linear-gradient(145deg,#584324,#2c2418);
-  color:#ffe5aa;font-size:22px;box-shadow:0 0 20px rgba(230,189,112,.15);
+.hero-content{width:100%;padding:95px 0 85px;position:relative;z-index:1}
+.eyebrow{
+  color:var(--gold);font-size:12px;
+  letter-spacing:4px;font-weight:bold;
+  text-transform:uppercase;
 }
-.music-info h3{font-size:16px;color:#ffe2a0}
-.music-info p{font-size:12px;color:#c0cada}
-audio{width:min(100%,310px);height:40px}
-
-/* GALLERY */
-.gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.photo{overflow:hidden;border-radius:15px;border:1px solid var(--border);background:linear-gradient(145deg,#1a2435,#101725);box-shadow:0 8px 25px rgba(0,0,0,.24);min-width:0}
-.photo img{width:100%;aspect-ratio:16/10;object-fit:cover;transition:transform .35s}
-.photo:hover img{transform:scale(1.035)}
-.photo p{padding:10px 12px;font-size:13px;color:#ffe2a0;font-weight:bold}
-
-/* DETAILS */
-.info-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
-.info-card{
-  padding:18px;background:linear-gradient(145deg,rgba(31,44,65,.96),rgba(16,24,39,.96));
-  border:1px solid var(--border);border-radius:15px;min-width:0;
-  box-shadow:0 8px 25px rgba(0,0,0,.19),inset 0 1px rgba(255,255,255,.04);
+.hero h1{
+  font-family:Georgia,serif;
+  font-size:clamp(39px,8vw,83px);
+  line-height:1.05;
+  margin:20px 0;
+  color:var(--gold2);
+  text-shadow:0 5px 30px #000;
 }
-.info-card small{color:#c5cddd;font-size:11px;text-transform:uppercase;letter-spacing:1.2px}
-.info-card h3{color:#ffe3a5;font-size:18px;margin-top:5px;overflow-wrap:anywhere}
+.hero h1 span{color:var(--gold)}
+.hero-desc{color:#e0e5ef;font-size:15px}
+.college-name{color:#fff;font-size:13px;margin-top:18px}
+.hero-badge{
+  display:inline-block;margin-top:25px;
+  padding:10px 22px;border:1px solid var(--gold);
+  border-radius:30px;color:var(--gold2);
+  background:rgba(10,16,28,.7);
+  font-size:12px;letter-spacing:1px;
+}
 
-/* DESTINATIONS */
-.places{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.place{
-  padding:14px;background:linear-gradient(120deg,#202e45,#141e30);
-  border:1px solid var(--border);border-radius:12px;color:#ffe2a0;
-  font-size:14px;box-shadow:0 5px 18px rgba(0,0,0,.18);min-width:0;
+/* COMMON */
+section{padding:55px 0}
+.section-heading{text-align:center;margin-bottom:30px}
+.section-heading small{
+  color:var(--gold);letter-spacing:3px;
+  font-size:11px;text-transform:uppercase;
+}
+.section-heading h2{
+  font-family:Georgia,serif;
+  font-size:clamp(27px,5vw,38px);
+  color:var(--gold2);margin:5px 0;
+}
+.section-heading p{font-size:13px;color:var(--muted)}
+.gold-line{
+  width:65px;height:2px;
+  background:var(--gold);margin:13px auto;
+}
+.card{
+  background:linear-gradient(145deg,rgba(29,45,67,.96),rgba(15,25,41,.98));
+  border:1px solid var(--border);
+  border-radius:17px;
+  box-shadow:0 12px 35px rgba(0,0,0,.23);
 }
 
 /* COUNTDOWN */
 .countdown-card{
-  padding:22px;border:1px solid rgba(230,189,112,.40);border-radius:18px;
-  background:radial-gradient(ellipse at top,rgba(230,189,112,.13),transparent 70%),linear-gradient(145deg,#1d2940,#101827);
-  text-align:center;box-shadow:0 15px 40px rgba(0,0,0,.28);
+  padding:30px 18px;text-align:center;
+  background:
+    radial-gradient(ellipse at top,rgba(230,193,124,.16),transparent 70%),
+    linear-gradient(145deg,#1b2b42,#101a2a);
 }
-.countdown-card h3{color:#ffe5aa;font-size:20px;margin-bottom:5px;text-shadow:0 0 15px rgba(230,189,112,.15)}
-.countdown-card p{font-size:12px;color:#c5cfdf}
-.countdown{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin-top:20px}
-.time-box{
-  padding:15px 5px;border-radius:12px;background:linear-gradient(145deg,#101827,#080e19);
-  border:1px solid rgba(230,189,112,.28);min-width:0;box-shadow:inset 0 1px rgba(255,255,255,.04);
+.countdown-card h3{
+  color:var(--gold2);font-family:Georgia,serif;
+  font-size:24px;
 }
-.time-box strong{display:block;font-size:clamp(22px,5vw,35px);color:#ffe5aa;line-height:1.3;text-shadow:0 0 16px rgba(230,189,112,.2)}
-.time-box span{font-size:10px;color:#c5cfdf;letter-spacing:1px;text-transform:uppercase}
+.countdown-card p{font-size:12px;color:var(--muted)}
+.timer{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  gap:12px;max-width:650px;margin:25px auto 15px;
+}
+.timer-box{
+  padding:17px 5px;border-radius:12px;
+  background:#080f1c;border:1px solid var(--border);
+}
+.timer-box strong{
+  display:block;font-size:clamp(25px,5vw,42px);
+  color:var(--gold2);line-height:1.3;
+}
+.timer-box span{
+  color:var(--muted);font-size:10px;
+  text-transform:uppercase;letter-spacing:1px;
+}
+
+/* MUSIC */
+.music-card{
+  display:flex;align-items:center;justify-content:space-between;
+  gap:20px;flex-wrap:wrap;padding:20px;
+}
+.music-card h3{color:var(--gold2);font-size:17px}
+.music-card p{font-size:12px;color:var(--muted)}
+audio{width:min(100%,330px)}
+
+/* DETAILS */
+.details-grid{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:14px;
+}
+.detail{
+  padding:22px 14px;text-align:center;
+}
+.detail-icon{font-size:25px;color:var(--gold)}
+.detail small{
+  display:block;color:var(--muted);
+  font-size:10px;letter-spacing:1px;
+  text-transform:uppercase;margin-top:9px;
+}
+.detail h3{font-size:16px;color:var(--gold2);margin-top:5px}
+
+/* GALLERY */
+.gallery{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:17px;
+}
+.gallery-item{overflow:hidden}
+.gallery-item img{
+  aspect-ratio:16/10;object-fit:cover;
+  transition:transform .5s;
+}
+.gallery-item:hover img{transform:scale(1.05)}
+.gallery-item p{
+  padding:13px;color:var(--gold2);
+  font-size:13px;font-weight:bold;
+}
+
+/* DESTINATIONS */
+.destination-grid{
+  display:grid;grid-template-columns:repeat(2,1fr);gap:15px;
+}
+.destination{
+  padding:25px 18px;display:flex;align-items:center;gap:15px;
+}
+.destination-icon{
+  width:45px;height:45px;flex-shrink:0;
+  display:grid;place-items:center;
+  border-radius:13px;background:rgba(230,193,124,.13);
+  color:var(--gold);font-size:21px;
+}
+.destination h3{font-size:15px;color:var(--gold2)}
+.destination p{font-size:11px;color:var(--muted)}
 
 /* ANNOUNCEMENTS */
-.announcement-list{display:grid;gap:12px}
+.announcements{display:grid;gap:13px}
 .announcement{
-  padding:16px;border:1px solid rgba(230,189,112,.25);border-left:3px solid #e6bd70;
-  border-radius:12px;background:linear-gradient(110deg,rgba(30,43,63,.96),rgba(17,26,42,.96));
-  min-width:0;box-shadow:0 6px 20px rgba(0,0,0,.17);
+  padding:18px 20px;
+  border-left:3px solid var(--gold);
 }
-.announcement h3{font-size:15px;color:#ffe2a0;margin-bottom:5px}
-.announcement p{font-size:13px;color:#edf1f8;overflow-wrap:anywhere}
-.announcement small{display:block;color:#c0cada;font-size:11px;margin-top:8px}
+.announcement h3{font-size:15px;color:var(--gold2)}
+.announcement p{font-size:13px;color:#e2e7ef;margin-top:4px}
+.announcement small{font-size:10px;color:var(--muted)}
 
 /* RULES */
-.rules-list{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:13px;width:100%;min-width:0}
-.rules-list .rule{
-  display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;
-  align-items:flex-start!important;justify-content:flex-start!important;
-  width:100%!important;height:auto!important;min-height:0!important;max-height:none!important;min-width:0!important;
-  padding:16px!important;margin:0!important;gap:13px!important;box-sizing:border-box!important;
-  background:linear-gradient(135deg,#1b2b40,#111c2c);
-  border:1px solid rgba(230,189,112,.30);border-radius:15px;color:#f0f3f9;
-  font-size:14px;line-height:1.75;overflow:visible!important;white-space:normal!important;
-  box-shadow:0 7px 22px rgba(0,0,0,.20);
+.rules{display:grid;gap:12px}
+.rule{
+  display:flex;gap:14px;align-items:flex-start;
+  padding:15px 17px;
 }
-.rules-list .rule-icon{
-  display:flex!important;align-items:center;justify-content:center;
-  flex:0 0 34px!important;width:34px!important;min-width:34px!important;height:34px!important;
-  border-radius:50%;background:linear-gradient(145deg,#f5d99d,#c39449);
-  color:#17120a;font-size:12px;font-weight:800;line-height:1;
+.rule-number{
+  flex:0 0 34px;height:34px;border-radius:50%;
+  display:grid;place-items:center;
+  background:linear-gradient(145deg,#ffe6b1,#c39a51);
+  color:#17120a;font-weight:bold;font-size:11px;
 }
-.rules-list .rule-text{
-  display:block!important;flex:1 1 auto!important;width:auto!important;min-width:0!important;
-  max-width:100%!important;height:auto!important;margin:0!important;padding:0!important;
-  color:#edf1f8;font-size:14px;line-height:1.75;white-space:normal!important;
-  overflow:visible!important;overflow-wrap:break-word!important;word-break:normal!important;
-  writing-mode:horizontal-tb!important;
-}
+.rule p{font-size:13px;color:#e8edf5}
 
 /* SEATS */
-.seat-card{padding:20px;background:linear-gradient(145deg,#1e2b41,#111b2c);border:1px solid var(--border);border-radius:17px;box-shadow:0 10px 28px rgba(0,0,0,.2)}
-.progress-wrap{background:#29364b;height:10px;border-radius:20px;overflow:hidden;margin:12px 0}
-.progress{width:0;height:100%;background:linear-gradient(90deg,#b6873d,#ffe5aa);transition:width .3s;box-shadow:0 0 12px rgba(244,217,156,.35)}
-.seat-numbers{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:13px;color:#d0d8e6}
-.seat-numbers strong{color:#ffe2a0}
+.seat-card{padding:24px}
+.seat-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:10px;text-align:center;
+}
+.seat-stat{
+  padding:16px 5px;border-radius:12px;
+  background:#0b1423;border:1px solid var(--border);
+}
+.seat-stat strong{
+  display:block;font-size:27px;color:var(--gold2);
+}
+.seat-stat span{font-size:10px;color:var(--muted)}
+.progress-track{
+  height:11px;background:#29384c;
+  border-radius:20px;overflow:hidden;margin:22px 0 12px;
+}
+.progress{
+  height:100%;width:0%;
+  background:linear-gradient(90deg,#b78943,#ffe5a7);
+  transition:width .4s;
+}
+.seat-note{text-align:center;color:var(--muted);font-size:12px}
 
-/* STUDENT TABLE */
-.booking-table-wrap{width:100%;overflow-x:auto;border:1px solid var(--border);border-radius:14px;box-shadow:0 8px 25px rgba(0,0,0,.2)}
-table{width:100%;border-collapse:collapse;min-width:290px}
-th,td{text-align:left;padding:13px 12px;border-bottom:1px solid #344157;font-size:13px}
-th{color:#ffe5aa;background:linear-gradient(100deg,#273650,#19263b)}
-td.student-serial,td.student-name{color:var(--red);font-weight:600}
+/* STUDENT LIST */
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:300px}
+th,td{
+  padding:14px;text-align:left;
+  border-bottom:1px solid #33445a;font-size:13px;
+}
+th{color:var(--gold2);background:#263750}
+td.student-name{color:#fff;font-weight:bold}
 td.status{color:var(--green);font-weight:bold}
-tr:last-child td{border-bottom:0}
+tr:last-child td{border:0}
+.student-count{
+  padding:14px 18px;color:var(--gold2);
+  font-size:13px;border-bottom:1px solid var(--border);
+}
+
+/* SHARE */
+.share-card{
+  padding:35px 20px;text-align:center;
+  background:
+    radial-gradient(ellipse at top,rgba(230,193,124,.17),transparent 70%),
+    linear-gradient(145deg,#25364f,#101a2a);
+}
+.share-icon{font-size:42px;color:var(--gold)}
+.share-card h3{
+  font-family:Georgia,serif;font-size:26px;color:var(--gold2);
+}
+.share-card p{color:var(--muted);font-size:13px}
+.btn{
+  display:inline-block;border:0;border-radius:9px;
+  padding:13px 21px;margin-top:17px;
+  background:linear-gradient(110deg,#c99c51,#ffe7ae);
+  color:#17120a;font-weight:800;cursor:pointer;
+  text-decoration:none;font-size:13px;
+}
+.btn.secondary{background:#33445c;color:#fff}
+.btn.danger{background:#a43d4b;color:#fff}
+.btn:disabled{opacity:.6;cursor:wait}
 
 /* ADMIN */
-.admin{padding:20px;background:linear-gradient(145deg,#1e2b41,#111b2c);border:1px solid var(--border);border-radius:16px;box-shadow:0 8px 25px rgba(0,0,0,.2)}
-.admin h3{color:#ffe2a0;margin-bottom:12px}
-.field{width:100%;padding:12px 13px;background:#0b1220;border:1px solid #53617a;color:#fff;border-radius:9px;outline:none;margin-bottom:10px}
-.field::placeholder{color:#9caac0}
-.field:focus{border-color:#e6bd70;box-shadow:0 0 0 3px rgba(230,189,112,.12)}
-.btn{border:0;border-radius:9px;padding:11px 16px;background:linear-gradient(120deg,#e6bd70,#ffe5aa);color:#17120a;font-weight:bold;cursor:pointer}
-.btn.secondary{background:#35445c;color:#fff}
-.btn.danger{background:#a43d4b;color:white}
+.admin{padding:22px}
+.admin h3{color:var(--gold2);margin-bottom:13px}
+.field{
+  display:block;width:100%;padding:13px;
+  border-radius:9px;border:1px solid #52617a;
+  background:#0a1322;color:#fff;margin-bottom:12px;
+}
+.field:focus{outline:1px solid var(--gold)}
 .admin-actions{display:flex;gap:9px;flex-wrap:wrap}
-.remove-btn{background:#963c48;color:white;border:0;padding:6px 9px;border-radius:6px;cursor:pointer;font-size:12px}
+.admin-actions .btn{margin-top:0}
+.remove-btn{
+  padding:6px 10px;border:0;border-radius:6px;
+  background:#a43d4b;color:#fff;cursor:pointer;
+}
+.note{font-size:11px;color:var(--muted);margin-top:12px}
 .hidden{display:none!important}
-.note{font-size:12px;color:#c0cada;margin-top:10px}
-
-/* INSTAGRAM STORY SHARE */
-.story-share-card{
-  position:relative;overflow:hidden;padding:23px;
-  border:1px solid rgba(230,189,112,.42);border-radius:19px;
-  background:
-    radial-gradient(ellipse at top right,rgba(230,189,112,.18),transparent 55%),
-    linear-gradient(145deg,#1e2b41,#0d1422);
-  box-shadow:0 14px 35px rgba(0,0,0,.28);
-}
-.story-share-card:before{
-  content:"";position:absolute;inset:9px;border:1px solid rgba(230,189,112,.16);
-  border-radius:13px;pointer-events:none;
-}
-.story-share-content{position:relative;z-index:1;text-align:center}
-.story-share-icon{
-  width:55px;height:55px;margin:0 auto 12px;border-radius:17px;
-  display:grid;place-items:center;font-size:27px;color:#ffe5aa;
-  background:linear-gradient(145deg,#604a28,#292116);
-  border:1px solid rgba(230,189,112,.4);
-}
-.story-share-card h3{color:#ffe5aa;font-size:21px;margin-bottom:5px}
-.story-share-card p{color:#d0d8e6;font-size:13px}
-.story-share-card .share-highlight{
-  color:#eac77e;font-size:12px;font-weight:bold;letter-spacing:1.5px;
-  margin:13px 0;
-}
-.story-share-btn{
-  width:100%;margin-top:16px;padding:14px 18px;border:0;border-radius:11px;
-  background:linear-gradient(110deg,#d9aa55,#ffe5aa);
-  color:#17120a;font-size:14px;font-weight:800;cursor:pointer;
-  box-shadow:0 8px 22px rgba(230,189,112,.18);
-}
-.story-share-btn:disabled{opacity:.65;cursor:wait}
-.share-note{font-size:11px;color:#b9c5d8;margin-top:11px}
-.share-preview{
-  display:none;width:min(100%,270px);margin:18px auto 0;
-  border:1px solid var(--border);border-radius:13px;overflow:hidden;
-}
-.share-preview img{width:100%;display:block}
-
-/* INSTAGRAM PROFILE */
-.instagram-link{
-  display:inline-flex;align-items:center;gap:8px;margin-top:12px;padding:10px 17px;
-  border:1px solid var(--border);border-radius:30px;color:#ffe5aa;
-  text-decoration:none;font-weight:bold;transition:background .2s;background:rgba(230,189,112,.07);
-}
-.instagram-link:hover{background:rgba(230,189,112,.17)}
 
 /* FOOTER */
 footer{
-  margin-top:30px;padding:25px 15px;text-align:center;border-top:1px solid var(--border);
-  background:linear-gradient(180deg,rgba(17,25,40,.5),rgba(8,12,21,.98));
-  color:#c0cada;font-size:12px;
+  padding:35px 15px;text-align:center;
+  background:#070c15;border-top:1px solid var(--border);
 }
-footer strong{color:#ffe2a0}
-footer a{color:#ffe2a0;text-decoration:none}
-
-/* SPARKLES */
-#sparkles{pointer-events:none}
-.sparkle{
-  position:fixed;z-index:0;pointer-events:none;color:rgba(255,225,160,.7);
-  animation:twinkle 4s infinite ease-in-out;
-}
-@keyframes twinkle{0%,100%{opacity:.15;transform:scale(.7)}50%{opacity:.8;transform:scale(1.2)}}
-main,header,footer{position:relative;z-index:1}
+footer h3{font-family:Georgia,serif;color:var(--gold2)}
+footer p{font-size:12px;color:var(--muted);margin-top:5px}
+footer a{color:var(--gold);text-decoration:none}
 
 /* MOBILE */
-@media(max-width:520px){
-  .container{width:calc(100% - 28px)}
-  header{padding:27px 0 21px}
-  .music-section{padding:15px;display:block}
-  .music-info{margin-bottom:12px}
-  audio{width:100%}
+@media(max-width:700px){
+  .nav-links{gap:10px}
+  .nav-links a{font-size:10px}
+  .details-grid{grid-template-columns:repeat(2,1fr)}
+  .timer{gap:6px}
+  .timer-box{padding:12px 3px}
+}
+@media(max-width:430px){
+  .brand{font-size:12px}
+  .nav-links{gap:7px}
+  .hero{min-height:450px}
+  .hero-content{padding:70px 0}
   .gallery{gap:9px}
-  .photo p{font-size:11px;padding:8px}
-  .info-grid{gap:9px}
-  .info-card{padding:13px}
-  .info-card h3{font-size:15px}
-  .places{gap:8px}
-  .place{font-size:12px;padding:11px}
-  .section{padding:22px 0}
-  .section-title{font-size:20px}
-  th,td{padding:11px 9px}
-  .countdown{gap:6px}
-  .time-box{padding:12px 3px}
-  .time-box span{font-size:9px}
-  .rules-list{gap:11px}
-  .rules-list .rule{padding:14px!important;gap:11px!important}
-  .rules-list .rule-icon{flex-basis:31px!important;width:31px!important;min-width:31px!important;height:31px!important}
-  .rules-list .rule-text{font-size:13px;line-height:1.75}
-  .admin{padding:15px}
-  .btn{padding:10px 12px;font-size:13px}
-  .story-share-card{padding:19px}
+  .gallery-item p{font-size:11px;padding:9px}
+  .destination-grid{gap:9px}
+  .destination{padding:14px 10px;gap:9px}
+  .destination-icon{width:35px;height:35px;font-size:16px}
+  .destination h3{font-size:12px}
+  .seat-card,.admin{padding:15px}
+  .seat-stat strong{font-size:22px}
+  section{padding:39px 0}
 }
 </style>
 </head>
 
 <body>
-<div id="sparkles"></div>
 
-<header>
-  <div class="container">
-    <p class="eyebrow">Department of Zoology Presents</p>
-    <h1>SAMBALPUR<br>STUDY TOUR 2026</h1>
-    <p class="subtitle">An unforgettable journey of learning, exploration and memories.</p>
-    <p class="college">
-      Gopabandhu Choudhary Degree College<br>
-      Ramchandrapur, Jajpur, Odisha
-    </p>
+<!-- NAVIGATION -->
+<nav>
+<div class="container nav-inner">
+  <div class="brand">ZOOLOGY · 2026</div>
+  <div class="nav-links">
+    <a href="#home">Home</a>
+    <a href="#details">Details</a>
+    <a href="#places">Places</a>
+    <a href="#students">Students</a>
+    <a href="#admin">Admin</a>
   </div>
+</div>
+</nav>
+
+<!-- HERO -->
+<header class="hero" id="home">
+<div class="container hero-content">
+  <p class="eyebrow">Department of Zoology Presents</p>
+  <h1>SAMBALPUR<br><span>STUDY TOUR</span><br>2026</h1>
+  <p class="hero-desc">An unforgettable journey of learning, exploration and memories.</p>
+  <p class="college-name">
+    GOPABANDHU CHOUDHARY DEGREE COLLEGE<br>
+    RAMCHANDRAPUR, JAJPUR, ODISHA
+  </p>
+  <div class="hero-badge">19 DECEMBER 2026 · SAMBALPUR</div>
+</div>
 </header>
 
 <main class="container">
 
 <!-- MUSIC -->
-<section class="music-section">
-  <div class="music-info">
-    <div class="music-icon">♫</div>
-    <div>
-      <h3>Tour Memories — Music</h3>
-      <p>Enjoy the music while exploring our tour website.</p>
-    </div>
+<section>
+<div class="card music-card">
+  <div>
+    <h3>♫ Tour Memories Music</h3>
+    <p>Enjoy the music during your website visit.</p>
   </div>
   <audio controls preload="metadata">
     <source src="Songg1.mp3" type="audio/mpeg">
-    Your browser does not support audio.
   </audio>
+</div>
 </section>
 
 <!-- COUNTDOWN -->
-<section class="section">
-  <div class="countdown-card">
-    <h3>Our Journey Begins Soon!</h3>
-    <p>Countdown to Departure · 18 December 2026 · 9:00 PM</p>
-    <div class="countdown">
-      <div class="time-box"><strong id="days">00</strong><span>Days</span></div>
-      <div class="time-box"><strong id="hours">00</strong><span>Hours</span></div>
-      <div class="time-box"><strong id="minutes">00</strong><span>Minutes</span></div>
-      <div class="time-box"><strong id="seconds">00</strong><span>Seconds</span></div>
-    </div>
-    <p id="countdownMessage" style="margin-top:15px">Counting down to our unforgettable journey!</p>
+<section>
+<div class="card countdown-card">
+  <h3>Our Journey Begins Soon</h3>
+  <p>Departure · 18 December 2026 · 9:00 PM</p>
+  <div class="timer">
+    <div class="timer-box"><strong id="days">00</strong><span>Days</span></div>
+    <div class="timer-box"><strong id="hours">00</strong><span>Hours</span></div>
+    <div class="timer-box"><strong id="minutes">00</strong><span>Minutes</span></div>
+    <div class="timer-box"><strong id="seconds">00</strong><span>Seconds</span></div>
   </div>
+  <p id="countdownMessage">Counting down to our unforgettable journey!</p>
+</div>
+</section>
+
+<!-- DETAILS -->
+<section id="details">
+<div class="section-heading">
+  <small>Essential Information</small>
+  <h2>Tour Details</h2>
+  <div class="gold-line"></div>
+  <p>Everything you need to know about our journey.</p>
+</div>
+<div class="details-grid">
+  <div class="card detail">
+    <div class="detail-icon">📅</div>
+    <small>Tour Date</small>
+    <h3>19 December 2026</h3>
+  </div>
+  <div class="card detail">
+    <div class="detail-icon">🚌</div>
+    <small>Departure</small>
+    <h3>18 Dec · 9 PM</h3>
+  </div>
+  <div class="card detail">
+    <div class="detail-icon">📍</div>
+    <small>Destination</small>
+    <h3>Sambalpur</h3>
+  </div>
+  <div class="card detail">
+    <div class="detail-icon">₹</div>
+    <small>Tour Contribution</small>
+    <h3>₹1,400</h3>
+  </div>
+</div>
 </section>
 
 <!-- ANNOUNCEMENTS -->
-<section class="section">
-  <h2 class="section-title">📢 Important Announcements</h2>
-  <p class="section-desc">Please read all important tour updates carefully.</p>
-  <div class="announcement-list">
-    <div class="announcement">
-      <h3>01. Final Tour Date Confirmed</h3>
-      <p>The Department of Zoology Study Tour to Sambalpur is scheduled for 19 December 2026.</p>
-      <small>Official Tour Update</small>
-    </div>
-    <div class="announcement">
-      <h3>02. Departure Information</h3>
-      <p>The bus departure is scheduled for 18 December 2026 at 9:00 PM. All participants must report on time.</p>
-      <small>Important Travel Information</small>
-    </div>
-    <div class="announcement">
-      <h3>03. Tour Fee</h3>
-      <p>The finalized tour contribution is ₹1,400 per student. Students should complete their payment as instructed by the department.</p>
-      <small>Department Notice</small>
-    </div>
-    <div class="announcement">
-      <h3>04. Follow Tour Guidelines</h3>
-      <p>Every participant must follow the instructions of the teachers and tour coordinators throughout the journey.</p>
-      <small>For All Participants</small>
-    </div>
+<section>
+<div class="section-heading">
+  <small>Stay Updated</small>
+  <h2>Important Announcements</h2>
+  <div class="gold-line"></div>
+</div>
+<div class="announcements">
+  <div class="card announcement">
+    <h3>01 · Final Tour Date Confirmed</h3>
+    <p>The Department of Zoology Study Tour to Sambalpur is scheduled for 19 December 2026.</p>
+    <small>Official Tour Update</small>
   </div>
+  <div class="card announcement">
+    <h3>02 · Departure Information</h3>
+    <p>Bus departure is scheduled for 18 December 2026 at 9:00 PM. All participants must report on time.</p>
+    <small>Travel Information</small>
+  </div>
+  <div class="card announcement">
+    <h3>03 · Tour Fee</h3>
+    <p>The finalized tour contribution is ₹1,400 per student.</p>
+    <small>Department Notice</small>
+  </div>
+  <div class="card announcement">
+    <h3>04 · Follow Tour Guidelines</h3>
+    <p>Every participant must follow the instructions of the teachers and tour coordinators.</p>
+    <small>For All Participants</small>
+  </div>
+</div>
 </section>
 
-<!-- BUS PHOTOS -->
-<section class="section">
-  <h2 class="section-title">Our Tour Bus</h2>
-  <p class="section-desc">A glimpse of the bus for our Sambalpur journey.</p>
-  <div class="gallery">
-    <div class="photo"><img src="PICNICBUS1.png" alt="Tour bus 1"><p>Bus Gallery — 01</p></div>
-    <div class="photo"><img src="PICNICBUS2.jpg" alt="Tour bus 2"><p>Bus Gallery — 02</p></div>
-    <div class="photo"><img src="PICNICBUS3.jpg" alt="Tour bus 3"><p>Bus Gallery — 03</p></div>
-    <div class="photo"><img src="PICNICBUS4.jpg" alt="Tour bus 4"><p>Bus Gallery — 04</p></div>
+<!-- BUS GALLERY -->
+<section>
+<div class="section-heading">
+  <small>Our Travel Experience</small>
+  <h2>Our Tour Bus</h2>
+  <div class="gold-line"></div>
+  <p>A glimpse of our journey.</p>
+</div>
+<div class="gallery">
+  <div class="card gallery-item">
+    <img src="PICNICBUS1.png" alt="Tour bus 1">
+    <p>BUS GALLERY · 01</p>
   </div>
-</section>
-
-<!-- TOUR DETAILS -->
-<section class="section">
-  <h2 class="section-title">Tour Details</h2>
-  <p class="section-desc">Important information about our annual study tour.</p>
-  <div class="info-grid">
-    <div class="info-card"><small>Tour Date</small><h3>19 December 2026</h3></div>
-    <div class="info-card"><small>Departure</small><h3>18 December · 9:00 PM</h3></div>
-    <div class="info-card"><small>Destination</small><h3>Sambalpur, Odisha</h3></div>
-    <div class="info-card"><small>Tour Fee</small><h3>₹1,400</h3></div>
+  <div class="card gallery-item">
+    <img src="PICNICBUS2.jpg" alt="Tour bus 2">
+    <p>BUS GALLERY · 02</p>
   </div>
+  <div class="card gallery-item">
+    <img src="PICNICBUS3.jpg" alt="Tour bus 3">
+    <p>BUS GALLERY · 03</p>
+  </div>
+  <div class="card gallery-item">
+    <img src="PICNICBUS4.jpg" alt="Tour bus 4">
+    <p>BUS GALLERY · 04</p>
+  </div>
+</div>
 </section>
 
 <!-- DESTINATIONS -->
-<section class="section">
-  <h2 class="section-title">Places to Explore</h2>
-  <p class="section-desc">Our planned destinations during the study tour.</p>
-  <div class="places">
-    <div class="place">✦ Samaleswari Temple</div>
-    <div class="place">✦ Ghanteswari Temple</div>
-    <div class="place">✦ Zero Point</div>
-    <div class="place">✦ Nehru Minar</div>
+<section id="places">
+<div class="section-heading">
+  <small>Discover Odisha</small>
+  <h2>Places to Explore</h2>
+  <div class="gold-line"></div>
+  <p>Our planned destinations during the study tour.</p>
+</div>
+<div class="destination-grid">
+  <div class="card destination">
+    <div class="destination-icon">✦</div>
+    <div><h3>Samaleswari Temple</h3><p>Spiritual heritage</p></div>
   </div>
+  <div class="card destination">
+    <div class="destination-icon">✦</div>
+    <div><h3>Ghanteswari Temple</h3><p>Historic destination</p></div>
+  </div>
+  <div class="card destination">
+    <div class="destination-icon">✦</div>
+    <div><h3>Zero Point</h3><p>Scenic exploration</p></div>
+  </div>
+  <div class="card destination">
+    <div class="destination-icon">✦</div>
+    <div><h3>Nehru Minar</h3><p>Tour experience</p></div>
+  </div>
+</div>
 </section>
 
 <!-- RULES -->
-<section class="section">
-  <h2 class="section-title">📋 Rules & Guidelines</h2>
-  <p class="section-desc">Every participant is requested to follow these instructions.</p>
-  <div class="rules-list">
-    <div class="rule"><span class="rule-icon">01</span><span class="rule-text">All students must report at the designated departure point before 9:00 PM on 18 December 2026.</span></div>
-    <div class="rule"><span class="rule-icon">02</span><span class="rule-text">Carry your college identity card and any necessary personal identification.</span></div>
-    <div class="rule"><span class="rule-icon">03</span><span class="rule-text">Follow the instructions of the teachers and tour coordinators at all times.</span></div>
-    <div class="rule"><span class="rule-icon">04</span><span class="rule-text">Maintain discipline and cooperate with fellow students throughout the journey.</span></div>
-    <div class="rule"><span class="rule-icon">05</span><span class="rule-text">Do not leave the group or travel independently without permission.</span></div>
-    <div class="rule"><span class="rule-icon">06</span><span class="rule-text">Keep the bus and all visiting places clean. Do not litter.</span></div>
-    <div class="rule"><span class="rule-icon">07</span><span class="rule-text">Take care of your personal belongings, money and electronic devices.</span></div>
-    <div class="rule"><span class="rule-icon">08</span><span class="rule-text">Respect local customs, religious places and public property.</span></div>
-    <div class="rule"><span class="rule-icon">09</span><span class="rule-text">Inform a teacher or coordinator immediately if you face any problem or emergency.</span></div>
-    <div class="rule"><span class="rule-icon">10</span><span class="rule-text">Be punctual at every destination and return to the bus at the instructed time.</span></div>
-  </div>
+<section>
+<div class="section-heading">
+  <small>Important Instructions</small>
+  <h2>Rules & Guidelines</h2>
+  <div class="gold-line"></div>
+  <p>Every participant must follow these instructions.</p>
+</div>
+<div class="rules">
+  <div class="card rule"><span class="rule-number">01</span><p>All students must report at the designated departure point before 9:00 PM on 18 December 2026.</p></div>
+  <div class="card rule"><span class="rule-number">02</span><p>Carry your college identity card and necessary personal identification.</p></div>
+  <div class="card rule"><span class="rule-number">03</span><p>Follow the instructions of teachers and tour coordinators at all times.</p></div>
+  <div class="card rule"><span class="rule-number">04</span><p>Maintain discipline and cooperate with fellow students throughout the journey.</p></div>
+  <div class="card rule"><span class="rule-number">05</span><p>Do not leave the group or travel independently without permission.</p></div>
+  <div class="card rule"><span class="rule-number">06</span><p>Keep the bus and visiting places clean. Do not litter.</p></div>
+  <div class="card rule"><span class="rule-number">07</span><p>Take care of your personal belongings, money and electronic devices.</p></div>
+  <div class="card rule"><span class="rule-number">08</span><p>Respect local customs, religious places and public property.</p></div>
+  <div class="card rule"><span class="rule-number">09</span><p>Inform a teacher or coordinator immediately if you face any problem or emergency.</p></div>
+  <div class="card rule"><span class="rule-number">10</span><p>Be punctual at every destination and return to the bus at the instructed time.</p></div>
+</div>
 </section>
 
 <!-- SEAT AVAILABILITY -->
-<section class="section">
-  <h2 class="section-title">Seat Availability</h2>
-  <p class="section-desc">Student booking status.</p>
-  <div class="seat-card">
-    <div class="seat-numbers">
-      <span>Total seats: <strong>41</strong></span>
-      <span>Staff reserved: <strong>8</strong></span>
-      <span>Student seats: <strong>33</strong></span>
-    </div>
-    <div class="progress-wrap"><div class="progress" id="progress"></div></div>
-    <div class="seat-numbers">
-      <span>Booked: <strong id="bookedCount">10</strong></span>
-      <span>Available: <strong id="availableCount">23</strong></span>
-    </div>
+<section>
+<div class="section-heading">
+  <small>Booking Information</small>
+  <h2>Seat Availability</h2>
+  <div class="gold-line"></div>
+  <p>Student booking status.</p>
+</div>
+<div class="card seat-card">
+  <div class="seat-grid">
+    <div class="seat-stat"><strong>41</strong><span>Total Seats</span></div>
+    <div class="seat-stat"><strong>08</strong><span>Staff Reserved</span></div>
+    <div class="seat-stat"><strong>33</strong><span>Student Seats</span></div>
   </div>
+  <div class="progress-track">
+    <div class="progress" id="progress"></div>
+  </div>
+  <div class="seat-grid">
+    <div class="seat-stat"><strong id="bookedCount">10</strong><span>Booked</span></div>
+    <div class="seat-stat"><strong id="availableCount">23</strong><span>Available</span></div>
+    <div class="seat-stat"><strong>33</strong><span>Student Capacity</span></div>
+  </div>
+  <p class="seat-note" style="margin-top:15px">Student seats are limited to 33 participants.</p>
+</div>
 </section>
 
-<!-- STUDENT LIST -->
-<section class="section">
-  <h2 class="section-title">Confirmed Students</h2>
-  <p class="section-desc">List of students who have booked their seats.</p>
-  <div class="booking-table-wrap">
-    <table>
-      <thead>
-        <tr>
-          <th>Sl. No.</th>
-          <th>Student Name</th>
-          <th>Status</th>
-          <th class="admin-column hidden">Action</th>
-        </tr>
-      </thead>
-      <tbody id="studentTable"></tbody>
-    </table>
+<!-- STUDENTS -->
+<section id="students">
+<div class="section-heading">
+  <small>Confirmed Participants</small>
+  <h2>Our Students</h2>
+  <div class="gold-line"></div>
+  <p>Confirmed student booking list.</p>
+</div>
+<div class="card table-wrap">
+  <div class="student-count">
+    CONFIRMED STUDENTS · <strong id="studentTotal">10</strong>
   </div>
+  <table>
+    <thead>
+      <tr>
+        <th>Sl. No.</th>
+        <th>Student Name</th>
+        <th>Status</th>
+        <th class="admin-column hidden">Action</th>
+      </tr>
+    </thead>
+    <tbody id="studentTable"></tbody>
+  </table>
+</div>
 </section>
 
-<!-- INSTAGRAM STORY SHARE -->
-<section class="section">
-  <div class="story-share-card">
-    <div class="story-share-content">
-      <div class="story-share-icon">◎</div>
-      <h3>Share Our Journey</h3>
-      <p>Let your friends know about the Sambalpur Study Tour 2026.</p>
-      <p class="share-highlight">CREATE YOUR STORY · SHARE THE MEMORIES</p>
-      <p>Create a premium story poster with our bus photo and tour details.</p>
-      <button class="story-share-btn" id="storyShareButton" onclick="shareTourStory()">
-        ◎ &nbsp; CREATE & SHARE STORY
-      </button>
-      <p class="share-note" id="shareMessage">After sharing to Instagram, add the website Link Sticker to make your Story clickable.</p>
-      <div class="share-preview" id="sharePreview">
-        <img id="sharePreviewImage" alt="Instagram story poster preview">
-      </div>
-    </div>
-  </div>
+<!-- SHARE -->
+<section>
+<div class="card share-card">
+  <div class="share-icon">◎</div>
+  <h3>Share Our Journey</h3>
+  <p>Let your friends know about our Sambalpur Study Tour 2026.</p>
+  <p style="color:var(--gold);margin-top:10px">LEARNING · EXPLORATION · MEMORIES</p>
+  <button class="btn" onclick="shareTour()">SHARE TOUR WEBSITE</button>
+  <p id="shareMessage" style="margin-top:12px"></p>
+</div>
 </section>
 
-<!-- ADMIN PANEL -->
-<section class="section">
-  <h2 class="section-title">Admin Panel</h2>
-  <p class="section-desc">Authorized booking management.</p>
-  <div class="admin">
-    <div id="loginBox">
-      <h3>Admin Login</h3>
-      <input class="field" type="password" id="adminPassword" placeholder="Enter admin password">
-      <button class="btn" onclick="login()">Login</button>
-      <p class="note">Only authorized administrators should access this section.</p>
-    </div>
-    <div id="adminPanel" class="hidden">
-      <h3>Manage Student Bookings</h3>
-      <input class="field" id="studentName" type="text" placeholder="Enter student full name">
-      <div class="admin-actions">
-        <button class="btn" onclick="addStudent()">Add Booking</button>
-        <button class="btn secondary" onclick="exportBookings()">Export JSON</button>
-        <button class="btn danger" onclick="logout()">Logout</button>
-      </div>
-      <p class="note">Student serial numbers and seat availability update automatically.</p>
-    </div>
+<!-- ADMIN -->
+<section id="admin">
+<div class="section-heading">
+  <small>Authorized Access</small>
+  <h2>Admin Panel</h2>
+  <div class="gold-line"></div>
+  <p>Booking management.</p>
+</div>
+<div class="card admin">
+  <div id="loginBox">
+    <h3>Administrator Login</h3>
+    <input class="field" type="password" id="adminPassword" placeholder="Enter admin password">
+    <button class="btn" onclick="login()">LOGIN</button>
+    <p class="note">Administrator access only.</p>
   </div>
+
+  <div id="adminPanel" class="hidden">
+    <h3>Manage Student Bookings</h3>
+    <input class="field" id="studentName" type="text" placeholder="Enter student full name">
+    <div class="admin-actions">
+      <button class="btn" onclick="addStudent()">ADD BOOKING</button>
+      <button class="btn secondary" onclick="exportBookings()">EXPORT JSON</button>
+      <button class="btn danger" onclick="resetStudents()">RESET LIST</button>
+      <button class="btn secondary" onclick="logout()">LOGOUT</button>
+    </div>
+    <p class="note">Changes made here are saved only in this browser. They are not shared with other visitors.</p>
+  </div>
+</div>
 </section>
 
-<!-- INSTAGRAM PROFILE -->
-<section class="section" style="text-align:center">
-  <h2 class="section-title">Website Designed By</h2>
-  <p class="section-desc">Created with care by Biraja Prasad Jena · President, GC College</p>
-  <a class="instagram-link" href="https://www.instagram.com/liskun01/" target="_blank" rel="noopener noreferrer">
-    <span>◎</span> @liskun01
-  </a>
+<!-- DESIGNER -->
+<section style="text-align:center">
+<div class="section-heading">
+  <small>Creative Credits</small>
+  <h2>Website Designed By</h2>
+  <div class="gold-line"></div>
+  <p>Biraja Prasad Jena · President, GC College</p>
+  <a href="https://www.instagram.com/liskun01/"
+     target="_blank" rel="noopener noreferrer"
+     class="btn">◎ &nbsp; @liskun01</a>
+</div>
 </section>
 
 </main>
 
 <footer>
-  <p>Made with care for our <strong>Department of Zoology</strong></p>
-  <p>Gopabandhu Choudhary Degree College, Ramchandrapur</p>
-  <p style="margin-top:10px">Website Designed by <strong>Biraja Prasad Jena</strong></p>
+  <h3>SAMBALPUR STUDY TOUR 2026</h3>
+  <p>Department of Zoology</p>
+  <p>Gopabandhu Choudhary Degree College</p>
+  <p>Ramchandrapur, Jajpur, Odisha</p>
+  <p style="margin-top:15px">Website Designed by <strong>Biraja Prasad Jena</strong></p>
   <p>President, GC College</p>
-  <p style="margin-top:12px">© 2026 Sambalpur Study Tour</p>
+  <p style="margin-top:15px">© 2026 · All Rights Reserved</p>
 </footer>
 
 <script>
-const TOTAL_STUDENT_SEATS = 33;
+// ======================================
+// STUDENT BOOKING MANAGEMENT
+// ======================================
 
-/* CHANGE YOUR ADMIN PASSWORD BEFORE PUBLISHING */
-const ADMIN_PASSWORD = "CHANGE_THIS_PASSWORD";
+const TOTAL_STUDENT_SEATS = 33;
 const STORAGE_KEY = "zoologyTourStudents";
+
+// Change this password before publishing.
+const ADMIN_PASSWORD = "CHANGE_THIS_PASSWORD";
 
 const initialStudents = [
   "Sudhruti Ray",
@@ -520,32 +683,40 @@ const initialStudents = [
   "Biraja Prasad Jena"
 ];
 
-let students;
+// Public visitors always start with the same 10 names.
+let students = [...initialStudents];
+let isAdmin = false;
 
-try{
+// Administrator's own browser can restore local edits.
+try {
   const saved = localStorage.getItem(STORAGE_KEY);
-  const parsed = saved ? JSON.parse(saved) : null;
-  students = Array.isArray(parsed)
-    ? parsed.filter(name => typeof name === "string").slice(0,TOTAL_STUDENT_SEATS)
-    : [...initialStudents];
-}catch{
+  if (saved) {
+    const parsed = JSON.parse(saved);
+    if (Array.isArray(parsed)) {
+      students = parsed
+        .filter(name => typeof name === "string" && name.trim())
+        .filter((name, i, arr) =>
+          arr.findIndex(s => s.toLowerCase() === name.toLowerCase()) === i
+        )
+        .slice(0, TOTAL_STUDENT_SEATS);
+    }
+  }
+} catch (error) {
   students = [...initialStudents];
 }
 
-let isAdmin = false;
-
-function saveStudents(){
-  localStorage.setItem(STORAGE_KEY,JSON.stringify(students));
+function saveStudents() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(students));
 }
 
-function renderStudents(){
+function renderStudents() {
   const table = document.getElementById("studentTable");
   table.innerHTML = "";
 
-  students.forEach((name,index) => {
+  students.forEach((name, index) => {
     const tr = document.createElement("tr");
+
     const serial = document.createElement("td");
-    serial.className = "student-serial";
     serial.textContent = index + 1;
 
     const studentName = document.createElement("td");
@@ -554,12 +725,12 @@ function renderStudents(){
 
     const status = document.createElement("td");
     status.className = "status";
-    status.textContent = "BOOKED";
+    status.textContent = "✓ BOOKED";
 
     const action = document.createElement("td");
     action.className = "admin-column" + (isAdmin ? "" : " hidden");
 
-    if(isAdmin){
+    if (isAdmin) {
       const remove = document.createElement("button");
       remove.className = "remove-btn";
       remove.textContent = "Remove";
@@ -567,33 +738,38 @@ function renderStudents(){
       action.appendChild(remove);
     }
 
-    tr.append(serial,studentName,status,action);
+    tr.append(serial, studentName, status, action);
     table.appendChild(tr);
   });
 
+  document.getElementById("studentTotal").textContent = students.length;
   updateSeats();
 }
 
-function updateSeats(){
+function updateSeats() {
   const booked = students.length;
   document.getElementById("bookedCount").textContent = booked;
-  document.getElementById("availableCount").textContent = TOTAL_STUDENT_SEATS - booked;
-  document.getElementById("progress").style.width = (booked / TOTAL_STUDENT_SEATS * 100) + "%";
+  document.getElementById("availableCount").textContent =
+    TOTAL_STUDENT_SEATS - booked;
+
+  document.getElementById("progress").style.width =
+    (booked / TOTAL_STUDENT_SEATS * 100) + "%";
 }
 
-function login(){
+function login() {
   const password = document.getElementById("adminPassword").value;
-  if(password === ADMIN_PASSWORD){
+
+  if (password === ADMIN_PASSWORD) {
     isAdmin = true;
     document.getElementById("loginBox").classList.add("hidden");
     document.getElementById("adminPanel").classList.remove("hidden");
     renderStudents();
-  }else{
+  } else {
     alert("Incorrect password!");
   }
 }
 
-function logout(){
+function logout() {
   isAdmin = false;
   document.getElementById("loginBox").classList.remove("hidden");
   document.getElementById("adminPanel").classList.add("hidden");
@@ -601,15 +777,25 @@ function logout(){
   renderStudents();
 }
 
-function addStudent(){
-  if(!isAdmin) return;
+function addStudent() {
+  if (!isAdmin) return;
+
   const input = document.getElementById("studentName");
   const name = input.value.trim();
 
-  if(!name){alert("Please enter a student name.");return;}
-  if(students.length >= TOTAL_STUDENT_SEATS){alert("All student seats are booked!");return;}
-  if(students.some(s => s.toLowerCase() === name.toLowerCase())){
-    alert("This student is already on the list.");return;
+  if (!name) {
+    alert("Please enter a student name.");
+    return;
+  }
+
+  if (students.length >= TOTAL_STUDENT_SEATS) {
+    alert("All student seats are booked!");
+    return;
+  }
+
+  if (students.some(s => s.toLowerCase() === name.toLowerCase())) {
+    alert("This student is already on the list.");
+    return;
   }
 
   students.push(name);
@@ -618,28 +804,43 @@ function addStudent(){
   renderStudents();
 }
 
-function removeStudent(index){
-  if(!isAdmin) return;
-  if(confirm("Remove this student booking?")){
-    students.splice(index,1);
+function removeStudent(index) {
+  if (!isAdmin) return;
+
+  if (confirm("Remove this student booking?")) {
+    students.splice(index, 1);
     saveStudents();
     renderStudents();
   }
 }
 
-function exportBookings(){
-  if(!isAdmin) return;
+function resetStudents() {
+  if (!isAdmin) return;
+
+  if (confirm("Reset the list to the original 10 confirmed students?")) {
+    students = [...initialStudents];
+    saveStudents();
+    renderStudents();
+  }
+}
+
+function exportBookings() {
+  if (!isAdmin) return;
 
   const data = {
-    tour:"Sambalpur Study Tour 2026",
-    date:"19 December 2026",
-    departure:"18 December 2026, 9:00 PM",
-    students:students,
-    booked:students.length,
-    available:TOTAL_STUDENT_SEATS - students.length
+    tour: "Sambalpur Study Tour 2026",
+    date: "19 December 2026",
+    departure: "18 December 2026, 9:00 PM",
+    students: students,
+    booked: students.length,
+    available: TOTAL_STUDENT_SEATS - students.length
   };
 
-  const blob = new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
+  const blob = new Blob(
+    [JSON.stringify(data, null, 2)],
+    {type:"application/json"}
+  );
+
   const url = URL.createObjectURL(blob);
   const a = document.createElement("a");
   a.href = url;
@@ -650,319 +851,77 @@ function exportBookings(){
 
 renderStudents();
 
-/* COUNTDOWN */
+// ======================================
+// DEPARTURE COUNTDOWN
+// ======================================
 
-const departureDate = new Date("2026-12-18T21:00:00+05:30").getTime();
+const departureDate =
+  new Date("2026-12-18T21:00:00+05:30").getTime();
 
-function updateCountdown(){
+function updateCountdown() {
   const distance = departureDate - Date.now();
 
-  if(distance <= 0){
+  if (distance <= 0) {
     ["days","hours","minutes","seconds"].forEach(id => {
       document.getElementById(id).textContent = "00";
     });
+
     document.getElementById("countdownMessage").textContent =
       "Our Sambalpur journey has officially begun! Have a wonderful trip!";
     return;
   }
 
-  const days = Math.floor(distance / (1000*60*60*24));
-  const hours = Math.floor((distance % (1000*60*60*24)) / (1000*60*60));
-  const minutes = Math.floor((distance % (1000*60*60)) / (1000*60));
-  const seconds = Math.floor((distance % (1000*60)) / 1000);
+  const days = Math.floor(distance / 86400000);
+  const hours = Math.floor((distance % 86400000) / 3600000);
+  const minutes = Math.floor((distance % 3600000) / 60000);
+  const seconds = Math.floor((distance % 60000) / 1000);
 
-  document.getElementById("days").textContent = String(days).padStart(2,"0");
-  document.getElementById("hours").textContent = String(hours).padStart(2,"0");
-  document.getElementById("minutes").textContent = String(minutes).padStart(2,"0");
-  document.getElementById("seconds").textContent = String(seconds).padStart(2,"0");
+  document.getElementById("days").textContent =
+    String(days).padStart(2,"0");
+
+  document.getElementById("hours").textContent =
+    String(hours).padStart(2,"0");
+
+  document.getElementById("minutes").textContent =
+    String(minutes).padStart(2,"0");
+
+  document.getElementById("seconds").textContent =
+    String(seconds).padStart(2,"0");
 }
+
 updateCountdown();
-setInterval(updateCountdown,1000);
+setInterval(updateCountdown, 1000);
 
+// ======================================
+// SHARE WEBSITE
+// ======================================
 
-/* PREMIUM INSTAGRAM STORY POSTER */
+async function shareTour() {
+  const website = "https://birajaprasad-gif.github.io/studytour/";
+  const message =
+    "Sambalpur Study Tour 2026 | Department of Zoology\n" + website;
 
-const TOUR_WEBSITE = "https://birajaprasad-gif.github.io/studytour/";
-
-function loadBusPhoto(){
-  return new Promise((resolve,reject) => {
-    const img = new Image();
-    img.onload = () => resolve(img);
-    img.onerror = () => reject(new Error(
-      "Could not load PICNICBUS1.png. Make sure this image is uploaded to your GitHub repository."
-    ));
-    img.src = "PICNICBUS1.png";
-  });
-}
-
-function drawCover(ctx,img,x,y,w,h){
-  const imageRatio = img.width / img.height;
-  const boxRatio = w / h;
-  let sx=0,sy=0,sw=img.width,sh=img.height;
-
-  if(imageRatio > boxRatio){
-    sw = img.height * boxRatio;
-    sx = (img.width-sw)/2;
-  }else{
-    sh = img.width / boxRatio;
-    sy = (img.height-sh)/2;
-  }
-  ctx.drawImage(img,sx,sy,sw,sh,x,y,w,h);
-}
-
-function roundRect(ctx,x,y,w,h,r){
-  ctx.beginPath();
-  ctx.roundRect(x,y,w,h,r);
-}
-
-function drawCentered(ctx,text,x,y,font,color){
-  ctx.font = font;
-  ctx.fillStyle = color;
-  ctx.textAlign = "center";
-  ctx.fillText(text,x,y);
-}
-
-async function createStoryPoster(){
-  const W = 1080;
-  const H = 1920;
-  const canvas = document.createElement("canvas");
-  canvas.width = W;
-  canvas.height = H;
-  const ctx = canvas.getContext("2d");
-
-  const bus = await loadBusPhoto();
-
-  // Deep navy background
-  const bg = ctx.createLinearGradient(0,0,W,H);
-  bg.addColorStop(0,"#101d32");
-  bg.addColorStop(.48,"#080e1a");
-  bg.addColorStop(1,"#17243a");
-  ctx.fillStyle = bg;
-  ctx.fillRect(0,0,W,H);
-
-  // Atmospheric golden light
-  const glow = ctx.createRadialGradient(540,300,10,540,300,800);
-  glow.addColorStop(0,"rgba(230,189,112,.27)");
-  glow.addColorStop(1,"rgba(230,189,112,0)");
-  ctx.fillStyle = glow;
-  ctx.fillRect(0,0,W,H);
-
-  // Double premium frame
-  ctx.strokeStyle = "rgba(230,189,112,.95)";
-  ctx.lineWidth = 3;
-  ctx.strokeRect(34,34,W-68,H-68);
-  ctx.strokeStyle = "rgba(230,189,112,.35)";
-  ctx.lineWidth = 1.5;
-  ctx.strokeRect(51,51,W-102,H-102);
-
-  // Corner decorations
-  ctx.strokeStyle = "#e6bd70";
-  ctx.lineWidth = 5;
-  const corners = [
-    [68,68,1,1],[W-68,68,-1,1],
-    [68,H-68,1,-1],[W-68,H-68,-1,-1]
-  ];
-  corners.forEach(([x,y,dx,dy])=>{
-    ctx.beginPath();
-    ctx.moveTo(x,y+dy*75);
-    ctx.lineTo(x,y);
-    ctx.lineTo(x+dx*75,y);
-    ctx.stroke();
-  });
-
-  // Top label
-  drawCentered(ctx,"GOPABANDHU CHOUDHARY DEGREE COLLEGE",540,125,
-    "bold 25px Arial","#f4d99f");
-  drawCentered(ctx,"DEPARTMENT OF ZOOLOGY",540,172,
-    "bold 27px Arial","#ffffff");
-
-  // Main headline
-  drawCentered(ctx,"THE GRAND",540,275,
-    "bold 37px Arial","#d7dfeb");
-  drawCentered(ctx,"SAMBALPUR",540,370,
-    "bold 91px Arial","#fff0c9");
-  drawCentered(ctx,"STUDY TOUR",540,460,
-    "bold 79px Arial","#e6bd70");
-  drawCentered(ctx,"2026",540,535,
-    "bold 55px Arial","#fff0c9");
-
-  // Decorative divider
-  ctx.strokeStyle = "rgba(230,189,112,.8)";
-  ctx.lineWidth = 2;
-  ctx.beginPath();
-  ctx.moveTo(180,570);
-  ctx.lineTo(900,570);
-  ctx.stroke();
-  drawCentered(ctx,"LEARNING  •  EXPLORATION  •  MEMORIES",540,615,
-    "bold 23px Arial","#d9e1ee");
-
-  // Bus photo with frame
-  const px=85, py=665, pw=910, ph=500;
-  ctx.save();
-  roundRect(ctx,px,py,pw,ph,27);
-  ctx.clip();
-  drawCover(ctx,bus,px,py,pw,ph);
-
-  const shade = ctx.createLinearGradient(0,py+260,0,py+ph);
-  shade.addColorStop(0,"rgba(5,10,20,0)");
-  shade.addColorStop(1,"rgba(5,10,20,.62)");
-  ctx.fillStyle = shade;
-  ctx.fillRect(px,py,pw,ph);
-  ctx.restore();
-
-  ctx.strokeStyle = "#e6bd70";
-  ctx.lineWidth = 4;
-  roundRect(ctx,px,py,pw,ph,27);
-  ctx.stroke();
-
-  // Photo caption
-  drawCentered(ctx,"OUR JOURNEY. OUR MEMORIES.",540,1115,
-    "bold 29px Arial","#ffe5aa");
-
-  // Date information panel
-  ctx.fillStyle = "rgba(230,189,112,.10)";
-  roundRect(ctx,90,1200,900,195,23);
-  ctx.fill();
-  ctx.strokeStyle = "rgba(230,189,112,.7)";
-  ctx.lineWidth = 2;
-  roundRect(ctx,90,1200,900,195,23);
-  ctx.stroke();
-
-  drawCentered(ctx,"TOUR DATE",540,1250,
-    "bold 21px Arial","#d8c49c");
-  drawCentered(ctx,"19 DECEMBER 2026",540,1310,
-    "bold 47px Arial","#ffe5aa");
-  drawCentered(ctx,"DEPARTURE  •  18 DECEMBER  •  9:00 PM",540,1360,
-    "bold 24px Arial","#ffffff");
-
-  // Destination section
-  drawCentered(ctx,"EXPLORE SAMBALPUR",540,1450,
-    "bold 30px Arial","#ffe5aa");
-
-  const destinations = [
-    "SAMALESWARI TEMPLE",
-    "GHANTESWARI TEMPLE",
-    "ZERO POINT",
-    "NEHRU MINAR"
-  ];
-
-  const positions = [
-    [310,1515],[770,1515],[310,1570],[770,1570]
-  ];
-
-  ctx.textAlign = "center";
-  ctx.font = "bold 21px Arial";
-  ctx.fillStyle = "#e8edf6";
-  destinations.forEach((name,i)=>{
-    ctx.fillText("✦  "+name,positions[i][0],positions[i][1]);
-  });
-
-  // Link sticker placeholder - leave clear for Instagram sticker
-  ctx.fillStyle = "rgba(230,189,112,.12)";
-  roundRect(ctx,125,1620,830,155,24);
-  ctx.fill();
-  ctx.strokeStyle = "#e6bd70";
-  ctx.lineWidth = 3;
-  ctx.setLineDash([12,9]);
-  roundRect(ctx,125,1620,830,155,24);
-  ctx.stroke();
-  ctx.setLineDash([]);
-
-  drawCentered(ctx,"TAP HERE TO EXPLORE",540,1675,
-    "bold 33px Arial","#ffe5aa");
-  drawCentered(ctx,"ADD INSTAGRAM LINK STICKER HERE",540,1725,
-    "bold 21px Arial","#ffffff");
-
-  // Website address below sticker area
-  drawCentered(ctx,"OFFICIAL TOUR WEBSITE",540,1820,
-    "bold 21px Arial","#d8c49c");
-  drawCentered(ctx,"birajaprasad-gif.github.io/studytour/",540,1860,
-    "bold 22px Arial","#ffe5aa");
-
-  return new Promise((resolve,reject)=>{
-    canvas.toBlob(blob=>{
-      if(blob) resolve(blob);
-      else reject(new Error("Could not export the poster image."));
-    },"image/png");
-  });
-}
-
-async function shareTourStory(){
-  const button = document.getElementById("storyShareButton");
-  const message = document.getElementById("shareMessage");
-  const preview = document.getElementById("sharePreview");
-  const previewImage = document.getElementById("sharePreviewImage");
-
-  button.disabled = true;
-  button.textContent = "CREATING YOUR POSTER...";
-  message.textContent = "Preparing your premium 9:16 Instagram Story...";
-
-  try{
-    const blob = await createStoryPoster();
-
-    const file = new File(
-      [blob],
-      "Sambalpur-Study-Tour-Instagram-Story.png",
-      {type:"image/png"}
-    );
-
-    const previewUrl = URL.createObjectURL(blob);
-    previewImage.src = previewUrl;
-    preview.style.display = "block";
-
-    const shareData = {
-      files:[file],
-      title:"Sambalpur Study Tour 2026",
-      text:"Sambalpur Study Tour 2026 | Department of Zoology\n" + TOUR_WEBSITE
-    };
-
-    if(navigator.share && navigator.canShare && navigator.canShare({files:[file]})){
-      message.textContent = "Opening your phone's sharing menu...";
-      await navigator.share(shareData);
-      message.textContent =
-        "Poster shared! In Instagram, add a Link Sticker and paste the tour website URL.";
-    }else{
-      downloadStory(blob);
-      message.textContent =
-        "Poster downloaded! Upload it to Instagram Stories, then add the Link Sticker with the tour website URL.";
+  try {
+    if (navigator.share) {
+      await navigator.share({
+        title: "Sambalpur Study Tour 2026",
+        text: message,
+        url: website
+      });
+    } else if (navigator.clipboard) {
+      await navigator.clipboard.writeText(message);
+      document.getElementById("shareMessage").textContent =
+        "Tour website link copied successfully!";
+    } else {
+      document.getElementById("shareMessage").textContent =
+        "Visit: " + website;
     }
-
-  }catch(error){
-    if(error.name === "AbortError"){
-      message.textContent = "Sharing cancelled. You can try again whenever you like.";
-    }else{
-      console.error(error);
-      message.textContent = error.message || "Something went wrong while creating your poster.";
-      alert(message.textContent);
+  } catch (error) {
+    if (error.name !== "AbortError") {
+      document.getElementById("shareMessage").textContent =
+        "Unable to share. Please copy the website address.";
     }
-  }finally{
-    button.disabled = false;
-    button.innerHTML = "◎ &nbsp; CREATE & SHARE STORY";
   }
-}
-
-function downloadStory(blob){
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement("a");
-  a.href = url;
-  a.download = "Sambalpur-Study-Tour-Instagram-Story.png";
-  document.body.appendChild(a);
-  a.click();
-  a.remove();
-  setTimeout(()=>URL.revokeObjectURL(url),3000);
-}
-
-/* DECORATIVE SPARKLES */
-const sparkleContainer = document.getElementById("sparkles");
-for(let i=0;i<35;i++){
-  const s = document.createElement("span");
-  s.className = "sparkle";
-  s.textContent = Math.random() > 0.5 ? "✦" : "✧";
-  s.style.left = Math.random()*100 + "vw";
-  s.style.top = Math.random()*100 + "vh";
-  s.style.fontSize = (8 + Math.random()*9) + "px";
-  s.style.animationDelay = Math.random()*4 + "s";
-  sparkleContainer.appendChild(s);
 }
 </script>
 
